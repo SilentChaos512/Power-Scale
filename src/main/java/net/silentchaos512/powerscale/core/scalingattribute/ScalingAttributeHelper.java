@@ -17,10 +17,45 @@ import net.silentchaos512.powerscale.setup.PsAttachmentTypes;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 
 public class ScalingAttributeHelper {
     public static final Identifier BOOST_MODIFIER_ID = PowerScale.getId("boost");
+
+    /**
+     * Clamps a boost amount so that the player's starting value plus the boost stays within the scaling attribute's
+     * player bonus settings (min_value and max_value). Other modifiers, like potion effects or equipment, are not
+     * counted. Does nothing for non-players or scaling attributes without player bonus settings.
+     *
+     * @param entity           The entity receiving the boost
+     * @param scalingAttribute The scaling attribute being boosted
+     * @param amount           The new boost amount
+     * @return The clamped boost amount
+     */
+    public static double clampBoost(LivingEntity entity, ScalingAttribute scalingAttribute, double amount) {
+        if (!(entity instanceof Player)) return amount;
+
+        var settingsOptional = scalingAttribute.playerBonusSettings();
+        if (settingsOptional.isEmpty()) return amount;
+
+        var settings = settingsOptional.get();
+        var startingValue = getPlayerStartingValue(scalingAttribute, settings);
+        return MathUtils.clamp(amount, settings.minValue() - startingValue, settings.maxValue() - startingValue);
+    }
+
+    private static double getPlayerStartingValue(ScalingAttribute scalingAttribute, PlayerBonusSettings settings) {
+        if (isMaxHealthAndUsingPlayerOverrideConfig(scalingAttribute)) {
+            return Config.COMMON.playerStartingHealthOverride.get();
+        }
+        return settings.startingValue();
+    }
+
+    public static boolean isMaxHealthAndUsingPlayerOverrideConfig(ScalingAttribute scalingAttribute) {
+        return Config.COMMON.playerStartingHealthOverride.get() > 0
+                && Attributes.MAX_HEALTH.isBound()
+                && scalingAttribute.attribute().is(Objects.requireNonNull(Attributes.MAX_HEALTH.getKey()));
+    }
 
     public static void applyBoostedAttributes(LivingEntity entity) {
         Map<DataHolder<ScalingAttribute>, Double> immutableMap = entity.getData(PsAttachmentTypes.BOOSTED_ATTRIBUTES);
@@ -72,10 +107,10 @@ public class ScalingAttributeHelper {
             }
             var mutatorExpression = mutator.apply(scalingAttribute);
             // On an expression error, keep the current value rather than wiping the player's boost
-            var newAmount = mutatorExpression
+            var newAmount = clampBoost(player, scalingAttribute, mutatorExpression
                     .withPlayer(player)
                     .with("value", amount)
-                    .evaluateDouble(amount, player);
+                    .evaluateDouble(amount, player));
             newMap.put(attribute, newAmount);
             if (sendNotifications) {
                 notifyOfAttributeChange(player, attribute, amount, newAmount);

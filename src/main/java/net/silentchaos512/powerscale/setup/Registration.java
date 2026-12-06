@@ -14,6 +14,7 @@ public class Registration {
         PsDataComponents.DATA_COMPONENTS.register(modEventBus);
         PsItems.ITEMS.register(modEventBus);
         PsLoot.LOOT_CONDITION_TYPES.register(modEventBus);
+        PsLoot.LOOT_FUNCTION_TYPES.register(modEventBus);
         PsLoot.LOOT_MODIFIERS.register(modEventBus);
         PsMenuTypes.MENU_TYPES.register(modEventBus);
         PsRecipeBookCategories.RECIPE_BOOK_CATEGORIES.register(modEventBus);

@@ -1,36 +1,26 @@
 package net.silentchaos512.powerscale.core;
 
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.silentchaos512.powerscale.Config;
 import net.silentchaos512.powerscale.PowerScale;
 import net.silentchaos512.powerscale.setup.PsAttachmentTypes;
-import net.silentchaos512.powerscale.setup.PsTags;
 
 @EventBusSubscriber(modid = PowerScale.MOD_ID)
 public class CrystalDropEvents {
-    @SubscribeEvent
-    public static void onLivingDrops(LivingDropsEvent event) {
-        var killer = event.getSource().getEntity();
-        if (killer instanceof Player player) {
-            for (ItemEntity itemEntity : event.getDrops()) {
-                var itemStack = itemEntity.getItem();
-                if (itemStack.is(PsTags.Items.CRYSTALS)) {
-                    // Add a cooldown timer which will stop drops from the standard random drops pool for a few minutes
-                    addCrystalCooldown(player);
-                }
-            }
-        }
-    }
-
-    private static void addCrystalCooldown(Player player) {
+    /**
+     * Starts a cooldown timer which stops drops from the random crystal drops pool for a few minutes. This is called by
+     * the {@code powerscale:start_crystal_cooldown} loot function, which is only used on random crystal drops, so
+     * guaranteed drops (blights, bosses) do not trigger the cooldown.
+     *
+     * @param player The player who received the drop
+     */
+    public static void startCrystalCooldown(Player player) {
         var time = (int) (Config.COMMON.crystalDropCooldown.get() * 1200);
         player.setData(PsAttachmentTypes.CRYSTAL_DROP_COOLDOWN, time);
-        PowerScale.LOGGER.debug("Set crystal cooldown timer for {} ticks to {}", time, player.getScoreboardName());
+        PowerScale.LOGGER.debug("Set crystal cooldown timer for {} to {} ticks", player.getScoreboardName(), time);
     }
 
     @SubscribeEvent

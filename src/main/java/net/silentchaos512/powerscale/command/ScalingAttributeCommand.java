@@ -1,5 +1,6 @@
 package net.silentchaos512.powerscale.command;
 
+import com.google.common.collect.ImmutableMap;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import net.minecraft.commands.CommandBuildContext;
@@ -80,7 +81,7 @@ public class ScalingAttributeCommand extends CommandBase {
             return 0;
         }
 
-        var amount = boostedAttributes.get(scalingAttribute);
+        double amount = boostedAttributes.getOrDefault(scalingAttribute, 0.0);
         var attributeName = scalingAttribute.get().getName();
         var amountText = Component.literal((amount > 0 ? "+" : "") + amount);
         source.sendSuccess(() -> Component.translatable("item.powerscale.mutator.desc", attributeName, amountText), true);
@@ -102,9 +103,14 @@ public class ScalingAttributeCommand extends CommandBase {
         Map<DataHolder<ScalingAttribute>, Double> immutableMap = target.getData(PsAttachmentTypes.BOOSTED_ATTRIBUTES);
         var boostedAttributes = new HashMap<>(immutableMap);
 
-        boostedAttributes.put(scalingAttribute, amount);
-        target.setData(PsAttachmentTypes.BOOSTED_ATTRIBUTES, boostedAttributes);
+        var clampedAmount = ScalingAttributeHelper.clampBoost(livingEntity, scalingAttribute.get(), amount);
+        boostedAttributes.put(scalingAttribute, clampedAmount);
+        target.setData(PsAttachmentTypes.BOOSTED_ATTRIBUTES, ImmutableMap.copyOf(boostedAttributes));
         ScalingAttributeHelper.applyBoostedAttributes(livingEntity);
+
+        var attributeName = scalingAttribute.get().getName();
+        var amountText = Component.literal((clampedAmount > 0 ? "+" : "") + clampedAmount);
+        source.sendSuccess(() -> Component.translatable("item.powerscale.mutator.desc", attributeName, amountText), true);
         return 1;
     }
 }

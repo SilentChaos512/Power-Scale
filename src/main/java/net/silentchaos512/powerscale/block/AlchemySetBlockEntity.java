@@ -100,7 +100,8 @@ public class AlchemySetBlockEntity extends BaseContainerBlockEntity {
             var isDone = blockEntity.brewTime == 0;
             if (isDone && isBrewable) {
                 doBrew(recipe, level, pos, blockEntity.items);
-            } else if (!isBrewable && !ingredientStack.is(blockEntity.ingredient)) {
+            } else if (!isBrewable || !ingredientStack.is(blockEntity.ingredient)) {
+                // Cancel brewing if the flask or ingredient was removed or swapped
                 blockEntity.brewTime = 0;
             }
 

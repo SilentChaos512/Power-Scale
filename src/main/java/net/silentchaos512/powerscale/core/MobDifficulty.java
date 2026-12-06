@@ -50,10 +50,9 @@ public class MobDifficulty {
         var entity = event.getEntity();
         var isClientSide = entity.level().isClientSide();
         // Occasionally check for mobs with missing levels
-        if (!isClientSide && !hasLevelAssignedOrIsExempt(entity) && entity.tickCount % 200 == 0 && entity instanceof Mob mob) {
-            // Mob is somehow missing a level, but should have one
-            final var localDifficulty = DifficultyUtil.getLocalDifficulty(mob.level(), mob.position());
-            setDifficultyAndAttributes(mob, localDifficulty);
+        if (!isClientSide && entity.tickCount % 200 == 0 && entity instanceof Mob mob) {
+            // Mob may somehow be missing a level. This respects the quick toggle config and fires SetMobDifficultyEvent.
+            trySetDifficultyLevelAndAttributes(mob);
         }
 
         // On the client, request mob data from the server (needed to see mob levels with spyglass, Jade, etc.)
@@ -85,7 +84,7 @@ public class MobDifficulty {
 
     public static void setDifficultyAndAttributes(Mob mob, double difficulty) {
         final var mobDifficulty = DifficultyUtil.setDifficultyClamped(mob, difficulty);
-        var level = (int) mobDifficulty + 1;
+        var level = levelFromDifficulty(mobDifficulty);
         mob.setData(PsAttachmentTypes.LEVEL, level);
 
         trySetBlight(mob, difficulty, level);
@@ -95,6 +94,17 @@ public class MobDifficulty {
         }
 
         handleAttributeBoosts(mob, level);
+    }
+
+    /**
+     * Converts a difficulty value to a power level, which is the difficulty rounded down plus one. Levels are always at
+     * least 1, even if the configured minimum difficulty is negative.
+     *
+     * @param difficulty The difficulty value
+     * @return The power level
+     */
+    public static int levelFromDifficulty(double difficulty) {
+        return Math.max(1, (int) difficulty + 1);
     }
 
     private static void trySetBlight(Mob mob, double difficulty, int level) {

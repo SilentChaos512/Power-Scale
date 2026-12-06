@@ -60,7 +60,7 @@ public class DifficultyMeterItem extends Item {
         if (Config.COMMON.difficultyMeterShowExactValue.get()) {
             return String.format("%.3f", difficulty);
         } else {
-            int step = (int) (difficulty / Config.COMMON.difficultyLocalMax.get() * 20);
+            int step = (int) (difficulty / maxDifficulty * 20);
             int percent = 5 * step;
             return percent + "%";
         }

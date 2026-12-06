@@ -51,9 +51,9 @@ public class SetMobDifficultyEvent extends Event {
     }
 
     /**
-     * @return The new power level for the mob, which is simply difficulty rounded down plus one
+     * @return The new power level for the mob, which is simply difficulty rounded down plus one (minimum 1)
      */
     public int getNewPowerLevel() {
-        return (int) this.newDifficulty + 1;
+        return Math.max(1, (int) this.newDifficulty + 1);
     }
 }

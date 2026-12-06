@@ -13,6 +13,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWit
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.silentchaos512.powerscale.core.EntityGroups;
 import net.silentchaos512.powerscale.loot.condition.*;
+import net.silentchaos512.powerscale.loot.function.StartCrystalCooldownFunction;
 import net.silentchaos512.powerscale.setup.PsItems;
 
 import java.util.Optional;
@@ -36,6 +37,8 @@ public class EntityLootTables implements LootTableSubProvider {
                                         .when(CrystalDropChanceConfig.configWithLootingBonus(registries))
                                         .when(CrystalDropWithCooldown.builder())
                                         .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                                        // Only random drops trigger the cooldown
+                                        .apply(StartCrystalCooldownFunction.builder())
                                         .add(
                                                 LootItem.lootTableItem(PsItems.HEART_CRYSTAL)
                                                         .setWeight(16)
@@ -108,6 +111,7 @@ public class EntityLootTables implements LootTableSubProvider {
                                 LootPool.lootPool()
                                         .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(registries, 0.06f, 0.005f))
                                         .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                                        .when(PeacefulHeartDropConfig.builder())
                                         .add(
                                                 LootItem.lootTableItem(PsItems.CURSED_HEART)
                                         )
