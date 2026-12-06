@@ -96,7 +96,7 @@ public interface ExpressionExtension<T extends ExpressionExtension<T>> {
     default void logExpressionError(@Nullable Player player, BaseException e) {
         var message = "Error while evaluating expression \"" + getDescription() + "\" (" + expression().getExpressionString() + "). Check your log file.";
         if (player != null) {
-            player.displayClientMessage(Component.literal(message).withStyle(ChatFormatting.RED), false);
+            player.sendSystemMessage(Component.literal(message).withStyle(ChatFormatting.RED));
         } else {
             PowerScale.LOGGER.error(message);
         }

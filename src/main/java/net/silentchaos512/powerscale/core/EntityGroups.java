@@ -2,7 +2,6 @@ package net.silentchaos512.powerscale.core;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -114,7 +113,7 @@ public enum EntityGroups implements Predicate<Entity> {
     }
 
     private static boolean isBoss(Entity entity) {
-        return entity.getType().is(Tags.EntityTypes.BOSSES);
+        return entity.is(Tags.EntityTypes.BOSSES);
     }
 
     private static boolean isHostile(Entity entity) {

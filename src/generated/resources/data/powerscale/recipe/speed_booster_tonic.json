@@ -3,7 +3,6 @@
   "flask": "powerscale:pretentious_brew",
   "ingredient": "powerscale:wing_crystal",
   "result": {
-    "count": 1,
     "id": "powerscale:speed_booster_tonic"
   }
 }

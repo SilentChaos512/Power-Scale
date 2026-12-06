@@ -2,7 +2,7 @@ package net.silentchaos512.powerscale.setup;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -13,32 +13,32 @@ import net.silentchaos512.powerscale.loot.modifier.BonusDropsLootModifier;
 import java.util.function.Supplier;
 
 public class PsLoot {
-    static final DeferredRegister<LootItemConditionType> LOOT_CONDITION_TYPES =
+    static final DeferredRegister<MapCodec<? extends LootItemCondition>> LOOT_CONDITION_TYPES =
             DeferredRegister.create(Registries.LOOT_CONDITION_TYPE, PowerScale.MOD_ID);
     static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
             DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, PowerScale.MOD_ID);
 
     // Conditions
 
-    public static final Supplier<LootItemConditionType> BLIGHT_CRYSTAL_DROPS_CONFIG = LOOT_CONDITION_TYPES.register(
+    public static final Supplier<MapCodec<BlightCrystalDropConfig>> BLIGHT_CRYSTAL_DROPS_CONFIG = LOOT_CONDITION_TYPES.register(
             "blight_crystal_drops_config",
-            () -> new LootItemConditionType(BlightCrystalDropConfig.CODEC)
+            () -> BlightCrystalDropConfig.CODEC
     );
-    public static final Supplier<LootItemConditionType> BOSS_CRYSTAL_DROPS_CONFIG = LOOT_CONDITION_TYPES.register(
+    public static final Supplier<MapCodec<BossCrystalDropConfig>> BOSS_CRYSTAL_DROPS_CONFIG = LOOT_CONDITION_TYPES.register(
             "boss_crystal_drops_config",
-            () -> new LootItemConditionType(BossCrystalDropConfig.CODEC)
+            () -> BossCrystalDropConfig.CODEC
     );
-    public static final Supplier<LootItemConditionType> CRYSTAL_DROP_CHANCE_CONFIG = LOOT_CONDITION_TYPES.register(
+    public static final Supplier<MapCodec<CrystalDropChanceConfig>> CRYSTAL_DROP_CHANCE_CONFIG = LOOT_CONDITION_TYPES.register(
             "crystal_drop_chance_config",
-            () -> new LootItemConditionType(CrystalDropChanceConfig.CODEC)
+            () -> CrystalDropChanceConfig.CODEC
     );
-    public static final Supplier<LootItemConditionType> CRYSTAL_DROP_WITH_COOLDOWN = LOOT_CONDITION_TYPES.register(
+    public static final Supplier<MapCodec<CrystalDropWithCooldown>> CRYSTAL_DROP_WITH_COOLDOWN = LOOT_CONDITION_TYPES.register(
             "crystal_drop_with_cooldown",
-            () -> new LootItemConditionType(CrystalDropWithCooldown.CODEC)
+            () -> CrystalDropWithCooldown.CODEC
     );
-    public static final Supplier<LootItemConditionType> MOB_PROPERTIES = LOOT_CONDITION_TYPES.register(
+    public static final Supplier<MapCodec<MobProperties>> MOB_PROPERTIES = LOOT_CONDITION_TYPES.register(
             "mob_properties",
-            () -> new LootItemConditionType(MobProperties.CODEC)
+            () -> MobProperties.CODEC
     );
 
     // Global Modifiers

@@ -21,7 +21,7 @@ public class AlchemyEmiRecipe extends BasicEmiRecipe {
         super(PowerScaleEmiPlugin.ALCHEMY_CATEGORY, recipe.id(), 114, 61);
         this.inputs.add(EmiIngredient.of(recipe.value().flask()));
         this.inputs.add(EmiIngredient.of(recipe.value().ingredient()));
-        this.outputs.add(EmiStack.of(recipe.value().result()));
+        this.outputs.add(EmiStack.of(recipe.value().resultStack()));
     }
 
     @Override

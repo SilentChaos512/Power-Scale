@@ -3,7 +3,6 @@
   "flask": "powerscale:mellow_brew",
   "ingredient": "powerscale:enchanted_heart",
   "result": {
-    "count": 1,
     "id": "powerscale:languid_brew"
   }
 }

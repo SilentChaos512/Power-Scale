@@ -38,7 +38,7 @@ public class IdleTracker {
                 // Player is now idle
                 player.setData(PsAttachmentTypes.IDLE, true);
                 if (!player.level().isClientSide() && Config.COMMON.sendIdleNotification.get()) {
-                    player.displayClientMessage(Component.translatable("powerscale.notifyIdle"), false);
+                    player.sendSystemMessage(Component.translatable("powerscale.notifyIdle"));
                 }
             }
         } else {

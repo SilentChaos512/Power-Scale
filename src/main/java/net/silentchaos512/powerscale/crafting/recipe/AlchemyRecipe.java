@@ -2,10 +2,10 @@ package net.silentchaos512.powerscale.crafting.recipe;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.silentchaos512.powerscale.setup.PsCrafting;
@@ -18,13 +18,13 @@ import java.util.Objects;
 public final class AlchemyRecipe implements Recipe<AlchemyRecipeInput> {
     private final Ingredient flask;
     private final Ingredient ingredient;
-    private final ItemStack result;
+    private final ItemStackTemplate result;
     @Nullable private PlacementInfo placementInfo = null;
 
     public AlchemyRecipe(
             Ingredient flask,
             Ingredient ingredient,
-            ItemStack result
+            ItemStackTemplate result
     ) {
         this.flask = flask;
         this.ingredient = ingredient;
@@ -37,10 +37,20 @@ public final class AlchemyRecipe implements Recipe<AlchemyRecipeInput> {
     }
 
     @Override
-    public ItemStack assemble(AlchemyRecipeInput input, HolderLookup.Provider pRegistries) {
-        var result = input.flask().transmuteCopy(this.result.getItem());
-        result.applyComponents(this.result.getComponentsPatch());
+    public ItemStack assemble(AlchemyRecipeInput input) {
+        var result = input.flask().transmuteCopy(this.result.item().value());
+        result.applyComponents(this.result.components());
         return result;
+    }
+
+    @Override
+    public boolean showNotification() {
+        return true;
+    }
+
+    @Override
+    public String group() {
+        return "";
     }
 
     @Override
@@ -74,12 +84,16 @@ public final class AlchemyRecipe implements Recipe<AlchemyRecipeInput> {
         return ingredient;
     }
 
-    public ItemStack result() {
+    public ItemStackTemplate result() {
         return result;
     }
 
+    public ItemStack resultStack() {
+        return result.create();
+    }
+
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@Nullable Object obj) {
         if (obj == this) return true;
         if (obj == null || obj.getClass() != this.getClass()) return false;
         var that = (AlchemyRecipe) obj;
@@ -102,29 +116,18 @@ public final class AlchemyRecipe implements Recipe<AlchemyRecipeInput> {
     }
 
 
-    public static final class Serializer implements RecipeSerializer<AlchemyRecipe> {
-        private static final MapCodec<AlchemyRecipe> CODEC = RecordCodecBuilder.mapCodec(
-                instance -> instance.group(
-                        Ingredient.CODEC.fieldOf("flask").forGetter(r -> r.flask),
-                        Ingredient.CODEC.fieldOf("ingredient").forGetter(r -> r.ingredient),
-                        ItemStack.STRICT_CODEC.fieldOf("result").forGetter(r -> r.result)
-                ).apply(instance, AlchemyRecipe::new)
-        );
-        private static final StreamCodec<RegistryFriendlyByteBuf, AlchemyRecipe> STREAM_CODEC = StreamCodec.composite(
-                Ingredient.CONTENTS_STREAM_CODEC, r -> r.flask,
-                Ingredient.CONTENTS_STREAM_CODEC, r -> r.ingredient,
-                ItemStack.STREAM_CODEC, r -> r.result,
-                AlchemyRecipe::new
-        );
-
-        @Override
-        public MapCodec<AlchemyRecipe> codec() {
-            return CODEC;
-        }
-
-        @Override
-        public StreamCodec<RegistryFriendlyByteBuf, AlchemyRecipe> streamCodec() {
-            return STREAM_CODEC;
-        }
-    }
+    private static final MapCodec<AlchemyRecipe> CODEC = RecordCodecBuilder.mapCodec(
+            instance -> instance.group(
+                    Ingredient.CODEC.fieldOf("flask").forGetter(r -> r.flask),
+                    Ingredient.CODEC.fieldOf("ingredient").forGetter(r -> r.ingredient),
+                    ItemStackTemplate.CODEC.fieldOf("result").forGetter(r -> r.result)
+            ).apply(instance, AlchemyRecipe::new)
+    );
+    private static final StreamCodec<RegistryFriendlyByteBuf, AlchemyRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC, r -> r.flask,
+            Ingredient.CONTENTS_STREAM_CODEC, r -> r.ingredient,
+            ItemStackTemplate.STREAM_CODEC, r -> r.result,
+            AlchemyRecipe::new
+    );
+    public static final RecipeSerializer<AlchemyRecipe> SERIALIZER = new RecipeSerializer<>(CODEC, STREAM_CODEC);
 }

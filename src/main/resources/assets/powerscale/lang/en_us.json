@@ -116,5 +116,6 @@
   "tag.item.powerscale.alchemy_brews": "Alchemy Brews & Tonics",
   "tag.item.powerscale.alchemy_fuels": "Alchemy Fuels",
   "tag.item.powerscale.crystals": "Crystals",
-  "tag.item.powerscale.flask_gems": "Flask Gems"
+  "tag.item.powerscale.flask_gems": "Flask Gems",
+  "powerscale.subtitle.crystal_use": "Crystal used"
 }

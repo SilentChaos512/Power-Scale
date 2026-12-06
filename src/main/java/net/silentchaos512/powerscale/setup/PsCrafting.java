@@ -20,6 +20,6 @@ public class PsCrafting {
 
     public static final Supplier<RecipeSerializer<AlchemyRecipe>> ALCHEMY_SERIALIZER = RECIPE_SERIALIZERS.register(
             "alchemy",
-            AlchemyRecipe.Serializer::new
+            () -> AlchemyRecipe.SERIALIZER
     );
 }

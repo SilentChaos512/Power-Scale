@@ -1,6 +1,7 @@
 {
   "pack": {
-    "pack_format": 48,
-    "description": "Example data pack for Silent's Power Scale mod"
+    "description": "Example data pack for Silent's Power Scale mod",
+    "min_format": 101,
+    "max_format": 101
   }
 }

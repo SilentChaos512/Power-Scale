@@ -6,17 +6,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.silentchaos512.powerscale.setup.PsAttachmentTypes;
-import net.silentchaos512.powerscale.setup.PsLoot;
 
 public class CrystalDropWithCooldown implements LootItemCondition {
     public static final CrystalDropWithCooldown INSTANCE = new CrystalDropWithCooldown();
     public static final MapCodec<CrystalDropWithCooldown> CODEC = MapCodec.unit(INSTANCE);
 
     @Override
-    public LootItemConditionType getType() {
-        return PsLoot.CRYSTAL_DROP_WITH_COOLDOWN.get();
+    public MapCodec<? extends LootItemCondition> codec() {
+        return CODEC;
     }
 
     @Override

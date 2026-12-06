@@ -13,7 +13,7 @@
             "minecraft:block/enchantment_table/enchant1"
         ]
     },
-    "heart_crystal_use": {
+    "crystal_use": {
         "category": "player",
         "subtitle": "powerscale.subtitle.crystal_use",
         "sounds": [

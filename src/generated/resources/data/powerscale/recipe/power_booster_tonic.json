@@ -3,7 +3,6 @@
   "flask": "powerscale:torpid_brew",
   "ingredient": "powerscale:power_crystal",
   "result": {
-    "count": 1,
     "id": "powerscale:power_booster_tonic"
   }
 }

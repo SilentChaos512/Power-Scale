@@ -90,6 +90,6 @@ public class ScalingAttributeHelper {
                 changeDirectionText,
                 changeAmountStr
         );
-        player.displayClientMessage(message.withStyle(messageColor), false);
+        player.sendSystemMessage(message.withStyle(messageColor));
     }
 }

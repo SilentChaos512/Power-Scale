@@ -13,9 +13,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.silentchaos512.powerscale.Config;
-import net.silentchaos512.powerscale.setup.PsLoot;
 
 public record CrystalDropChanceConfig(
         Holder<Enchantment> enchantment
@@ -27,8 +25,8 @@ public record CrystalDropChanceConfig(
     );
 
     @Override
-    public LootItemConditionType getType() {
-        return PsLoot.CRYSTAL_DROP_CHANCE_CONFIG.get();
+    public MapCodec<? extends LootItemCondition> codec() {
+        return CODEC;
     }
 
     @Override

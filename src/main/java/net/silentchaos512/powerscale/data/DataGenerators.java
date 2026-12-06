@@ -4,6 +4,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
+import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.silentchaos512.lib.data.recipe.LibRecipeProvider;
 import net.silentchaos512.powerscale.PowerScale;
@@ -41,7 +42,7 @@ public final class DataGenerators {
         generator.addProvider(true, new GlobalLootModifierProvider(packOutput, lookupProvider, PowerScale.MOD_ID) {
             @Override
             protected void start() {
-                add("bonus_drops", new BonusDropsLootModifier(new LootItemCondition[0]));
+                add("bonus_drops", new BonusDropsLootModifier(new LootItemCondition[0], IGlobalLootModifier.DEFAULT_PRIORITY));
             }
         });
     }

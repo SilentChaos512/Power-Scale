@@ -141,15 +141,15 @@ public class AlchemySetBlockEntity extends BaseContainerBlockEntity {
         var flask = items.get(FLASK_SLOT);
         var ingredient = items.get(INGREDIENT_SLOT);
 
-        items.set(0, recipe.assemble(new AlchemyRecipeInput(flask, ingredient), level.registryAccess()));
+        items.set(0, recipe.assemble(new AlchemyRecipeInput(flask, ingredient)));
 
-        ItemStack remainingItem = ingredient.getCraftingRemainder();
-        if (!remainingItem.isEmpty()) {
+        var remainingItem = ingredient.getCraftingRemainder();
+        if (remainingItem != null) {
             ingredient.shrink(1);
             if (ingredient.isEmpty()) {
-                ingredient = remainingItem;
+                ingredient = remainingItem.create();
             } else {
-                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), remainingItem);
+                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), remainingItem.create());
             }
         } else {
             ingredient.shrink(1);

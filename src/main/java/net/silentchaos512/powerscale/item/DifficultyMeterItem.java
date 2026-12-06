@@ -86,7 +86,7 @@ public class DifficultyMeterItem extends Item {
         Mode currentMode = stack.getOrDefault(PsDataComponents.DIFFICULTY_METER_MODE, Mode.LOCAL);
         Mode nextMode = currentMode.cycleNext();
         stack.set(PsDataComponents.DIFFICULTY_METER_MODE, nextMode);
-        player.displayClientMessage(Component.translatable("powerscale.mode", nextMode.name()), true);
+        player.sendOverlayMessage(Component.translatable("powerscale.mode", nextMode.name()));
         return InteractionResult.CONSUME;
     }
 
@@ -94,7 +94,7 @@ public class DifficultyMeterItem extends Item {
         ItemStack stack = player.getItemInHand(usedHand);
         if (level instanceof ServerLevel serverLevel) {
             var amountStr = getDifficultyForTextDisplay(stack, serverLevel, player);
-            player.displayClientMessage(Component.translatable("powerscale.difficulty", amountStr), true);
+            player.sendOverlayMessage(Component.translatable("powerscale.difficulty", amountStr));
         }
         return InteractionResult.CONSUME;
     }

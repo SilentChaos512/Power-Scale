@@ -9,7 +9,7 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -56,11 +56,11 @@ public class AlchemyRecipeCategory extends AbstractRecipeCategory<AlchemyRecipe>
     }
 
     @Override
-    public void draw(AlchemyRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
-        this.background.draw(guiGraphics, 0, 1);
-        this.fuel.draw(guiGraphics, 5, 30);
-        this.bubbles.draw(guiGraphics, 9, 1);
-        this.arrow.draw(guiGraphics, 43, 3);
+    public void draw(AlchemyRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+        this.background.draw(graphics, 0, 1);
+        this.fuel.draw(graphics, 5, 30);
+        this.bubbles.draw(graphics, 9, 1);
+        this.arrow.draw(graphics, 43, 3);
     }
 
     @Override
@@ -68,7 +68,7 @@ public class AlchemyRecipeCategory extends AbstractRecipeCategory<AlchemyRecipe>
         builder.addInputSlot(1, 37).add(Ingredient.of(BuiltInRegistries.ITEM.getOrThrow(PsTags.Items.ALCHEMY_FUELS)));
         builder.addInputSlot(24, 44).add(recipe.flask());
         builder.addInputSlot(24, 3).add(recipe.ingredient());
-        builder.addOutputSlot(81, 3).add(recipe.result()).setStandardSlotBackground();
+        builder.addOutputSlot(81, 3).add(recipe.resultStack()).setStandardSlotBackground();
     }
 
     private static class BrewingBubblesTickTimer implements ITickTimer {

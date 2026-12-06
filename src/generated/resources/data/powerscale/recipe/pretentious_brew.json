@@ -3,7 +3,6 @@
   "flask": "powerscale:water_flask",
   "ingredient": "minecraft:chorus_fruit",
   "result": {
-    "count": 1,
     "id": "powerscale:pretentious_brew"
   }
 }

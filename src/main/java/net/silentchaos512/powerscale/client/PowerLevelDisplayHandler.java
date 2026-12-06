@@ -50,7 +50,7 @@ public class PowerLevelDisplayHandler {
         if (powerLevel < 1) return;
 
         var text = Component.translatable("powerscale.name_and_level", lookedAtEntity.getDisplayName(), powerLevel);
-        player.displayClientMessage(text.withStyle(ChatFormatting.GOLD), true);
+        player.sendOverlayMessage(text.withStyle(ChatFormatting.GOLD));
     }
 
     private static boolean canDetectPowerLevels(LocalPlayer player) {

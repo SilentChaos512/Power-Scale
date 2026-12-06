@@ -3,7 +3,6 @@
   "flask": "powerscale:mellow_brew",
   "ingredient": "powerscale:cursed_heart",
   "result": {
-    "count": 1,
     "id": "powerscale:arduous_brew"
   }
 }

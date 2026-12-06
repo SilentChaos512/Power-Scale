@@ -23,8 +23,8 @@ public class BonusDropsLootModifier extends LootModifier {
             )
     );
 
-    public BonusDropsLootModifier(LootItemCondition[] conditionsIn) {
-        super(conditionsIn);
+    public BonusDropsLootModifier(LootItemCondition[] conditions, int priority) {
+        super(conditions, priority);
     }
 
     @Override

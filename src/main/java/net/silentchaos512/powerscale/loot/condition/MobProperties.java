@@ -7,9 +7,7 @@ import net.minecraft.world.level.storage.loot.IntRange;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import net.silentchaos512.powerscale.setup.PsAttachmentTypes;
-import net.silentchaos512.powerscale.setup.PsLoot;
 
 import java.util.Optional;
 
@@ -27,8 +25,8 @@ public record MobProperties(
     );
 
     @Override
-    public LootItemConditionType getType() {
-        return PsLoot.MOB_PROPERTIES.get();
+    public MapCodec<? extends LootItemCondition> codec() {
+        return CODEC;
     }
 
     @Override

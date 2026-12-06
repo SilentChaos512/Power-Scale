@@ -11,8 +11,8 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.AtlasManager;
-import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.resources.model.sprite.AtlasManager;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.util.Mth;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Entity;
@@ -22,7 +22,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderLivingEvent;
 import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
-import net.neoforged.neoforge.common.util.Lazy;
 import net.silentchaos512.powerscale.PowerScale;
 import net.silentchaos512.powerscale.setup.PsAttachmentTypes;
 import org.joml.Quaternionf;
@@ -31,8 +30,9 @@ import org.joml.Quaternionf;
 public class BlightFireRenderer {
     public static final ContextKey<Boolean> FIRE_CONTEXT_KEY = new ContextKey<>(PowerScale.getId("blight_fire"));
 
-    private static final Lazy<Material> FIRE_0 = Lazy.of(() -> new Material(TextureAtlas.LOCATION_BLOCKS, PowerScale.getId("entity/blight_fire_0")));
-    private static final Lazy<Material> FIRE_1 = Lazy.of(() -> new Material(TextureAtlas.LOCATION_BLOCKS, PowerScale.getId("entity/blight_fire_1")));
+    // Do not use Sheets here, this class is loaded too early (during mod construction)
+    private static final SpriteId FIRE_0 = new SpriteId(TextureAtlas.LOCATION_BLOCKS, PowerScale.getId("entity/blight_fire_0"));
+    private static final SpriteId FIRE_1 = new SpriteId(TextureAtlas.LOCATION_BLOCKS, PowerScale.getId("entity/blight_fire_1"));
 
     @SubscribeEvent
     public static void onRegisterRenderStateModifiers(RegisterRenderStateModifiersEvent event) {
@@ -50,7 +50,7 @@ public class BlightFireRenderer {
     public static void onRenderMob(RenderLivingEvent.Pre<Mob, ? extends LivingEntityRenderState, ?> event) {
         if (isBlight(event.getRenderState())) {
             var mc = Minecraft.getInstance();
-            var cameraRenderState = mc.gameRenderer.getLevelRenderState().cameraRenderState;
+            var cameraRenderState = mc.gameRenderer.getGameRenderState().levelRenderState.cameraRenderState;
             var rotation = Mth.rotationAroundAxis(Mth.Y_AXIS, cameraRenderState.orientation, new Quaternionf());
             renderFlame(
                     event.getPoseStack().last().copy(),
@@ -68,6 +68,8 @@ public class BlightFireRenderer {
 
     // Largely copied from net.minecraft.client.renderer.feature.FlameFeatureRenderer
     private static void renderFlame(PoseStack.Pose pose, MultiBufferSource bufferSource, EntityRenderState renderState, Quaternionf rotation, AtlasManager atlasManager) {
+        TextureAtlasSprite fire1 = atlasManager.get(FIRE_0);
+        TextureAtlasSprite fire2 = atlasManager.get(FIRE_1);
         float f = renderState.boundingBoxWidth * 1.4F;
         pose.scale(f, f, f);
         float f1 = 0.5F;
@@ -80,7 +82,7 @@ public class BlightFireRenderer {
         int i = 0;
 
         for (VertexConsumer vertexconsumer = bufferSource.getBuffer(Sheets.cutoutBlockSheet()); f3 > 0.0F; i++) {
-            TextureAtlasSprite fireSprite = i % 2 == 0 ? atlasManager.get(FIRE_0.get()) : atlasManager.get(FIRE_1.get());
+            TextureAtlasSprite fireSprite = i % 2 == 0 ? fire1 : fire2;
             float f6 = fireSprite.getU0();
             float f7 = fireSprite.getV0();
             float f8 = fireSprite.getU1();

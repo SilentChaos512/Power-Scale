@@ -3,7 +3,6 @@
   "flask": "powerscale:mellow_brew",
   "ingredient": "powerscale:heart_crystal",
   "result": {
-    "count": 1,
     "id": "powerscale:health_booster_tonic"
   }
 }

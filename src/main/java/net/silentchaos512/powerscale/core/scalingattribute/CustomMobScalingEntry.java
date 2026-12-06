@@ -31,7 +31,7 @@ public record CustomMobScalingEntry(
     );
 
     public boolean matches(Entity entity) {
-        return entity.getType().is(this.matchingEntities);
+        return entity.is(this.matchingEntities);
     }
 
     // TODO: This is copied from CodecUtils in Silent Gear; it should really be moved to Silent Lib

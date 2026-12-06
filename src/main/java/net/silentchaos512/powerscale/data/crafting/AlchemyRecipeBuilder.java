@@ -4,8 +4,7 @@ import net.minecraft.advancements.Criterion;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
@@ -15,13 +14,13 @@ import org.jetbrains.annotations.Nullable;
 public record AlchemyRecipeBuilder(
         Ingredient baseBrewOrWaterFlask,
         Ingredient brewingIngredient,
-        ItemStack result
+        ItemStackTemplate result
 ) implements RecipeBuilder {
     public static AlchemyRecipeBuilder of(ItemLike result, ItemLike baseBrewOrWaterFlask, ItemLike brewingIngredient) {
-        return of(new ItemStack(result), baseBrewOrWaterFlask, brewingIngredient);
+        return of(new ItemStackTemplate(result.asItem()), baseBrewOrWaterFlask, brewingIngredient);
     }
 
-    public static AlchemyRecipeBuilder of(ItemStack result, ItemLike baseBrewOrWaterFlask, ItemLike brewingIngredient) {
+    public static AlchemyRecipeBuilder of(ItemStackTemplate result, ItemLike baseBrewOrWaterFlask, ItemLike brewingIngredient) {
         return new AlchemyRecipeBuilder(
                 Ingredient.of(baseBrewOrWaterFlask),
                 Ingredient.of(brewingIngredient),
@@ -40,8 +39,8 @@ public record AlchemyRecipeBuilder(
     }
 
     @Override
-    public Item getResult() {
-        return this.result.getItem();
+    public ResourceKey<Recipe<?>> defaultId() {
+        return RecipeBuilder.getDefaultRecipeId(this.result);
     }
 
     @Override

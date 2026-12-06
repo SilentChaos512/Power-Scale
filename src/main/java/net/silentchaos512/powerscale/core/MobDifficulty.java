@@ -78,7 +78,7 @@ public class MobDifficulty {
     }
 
     private static boolean hasLevelAssignedOrIsExempt(Entity entity) {
-        return entity.hasData(PsAttachmentTypes.LEVEL) || entity.getType().is(PsTags.EntityTypes.DIFFICULTY_EXEMPT);
+        return entity.hasData(PsAttachmentTypes.LEVEL) || entity.is(PsTags.EntityTypes.DIFFICULTY_EXEMPT);
     }
 
     public static void setDifficultyAndAttributes(Mob mob, double difficulty) {
@@ -96,7 +96,7 @@ public class MobDifficulty {
     }
 
     private static void trySetBlight(Mob mob, double difficulty, int level) {
-        if (mob.getType().is(PsTags.EntityTypes.BLIGHT_EXEMPT)) return;
+        if (mob.is(PsTags.EntityTypes.BLIGHT_EXEMPT)) return;
 
         double chance = EntityGroups.from(mob).getBlightSpawnChance(mob, difficulty, level);
         if (mob.getRandom().nextDouble() < chance) {
@@ -113,7 +113,7 @@ public class MobDifficulty {
         if (!(mob.level() instanceof ServerLevel serverLevel)) return;
 
         // Supercharge creepers or strike with lightning
-        if ((Config.COMMON.blightsStrikeWithLightning.get() && mob.getType().is(PsTags.EntityTypes.BLIGHTS_STRIKE_WITH_LIGHTNING))
+        if ((Config.COMMON.blightsStrikeWithLightning.get() && mob.is(PsTags.EntityTypes.BLIGHTS_STRIKE_WITH_LIGHTNING))
                 || (Config.COMMON.blightsSuperchargeCreepers.get() && mob instanceof Creeper)) {
             var currentHealth = mob.getHealth();
             mob.thunderHit(serverLevel, new LightningBolt(EntityType.LIGHTNING_BOLT, serverLevel));
@@ -121,7 +121,7 @@ public class MobDifficulty {
             mob.setHealth(currentHealth);
         }
         // Giant mobs
-        if (Config.COMMON.blightsMakeGiants.get() && mob.getType().is(PsTags.EntityTypes.BLIGHTS_MAKE_GIANT)) {
+        if (Config.COMMON.blightsMakeGiants.get() && mob.is(PsTags.EntityTypes.BLIGHTS_MAKE_GIANT)) {
             var attributeInstance = mob.getAttribute(Attributes.SCALE);
             if (attributeInstance != null) {
                 attributeInstance.addPermanentModifier(
