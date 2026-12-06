@@ -1,6 +1,5 @@
 package net.silentchaos512.powerscale.core.scalingattribute;
 
-import com.ezylang.evalex.Expression;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.FriendlyByteBuf;
@@ -49,10 +48,10 @@ public record MutatorSet(
 
     public static MutatorSet noChanges(Identifier id) {
         return new MutatorSet(
-                new ExpressionWrapper(new Expression("value")),
-                new ExpressionWrapper(new Expression("value")),
-                new ExpressionWrapper(new Expression("value")),
-                new ExpressionWrapper(new Expression("value"))
+                ExpressionWrapper.of("value"),
+                ExpressionWrapper.of("value"),
+                ExpressionWrapper.of("value"),
+                ExpressionWrapper.of("value")
         );
     }
 }

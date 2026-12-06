@@ -29,6 +29,8 @@ import net.silentchaos512.powerscale.setup.PsTags;
 
 @EventBusSubscriber(modid = PowerScale.MOD_ID)
 public class MobDifficulty {
+    private static final Identifier GIANT_BLIGHT_MODIFIER_ID = PowerScale.getId("giant_blight");
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onFinalizeSpawn(FinalizeSpawnEvent event) {
         // This covers most mob spawns, such as natural spawns
@@ -96,6 +98,9 @@ public class MobDifficulty {
     }
 
     private static void trySetBlight(Mob mob, double difficulty, int level) {
+        // Clear any previous blight state, in case the mob is being re-rolled (e.g. difficulty reset command)
+        clearBlight(mob);
+
         if (mob.is(PsTags.EntityTypes.BLIGHT_EXEMPT)) return;
 
         double chance = EntityGroups.from(mob).getBlightSpawnChance(mob, difficulty, level);
@@ -106,6 +111,16 @@ public class MobDifficulty {
             }
             mob.setData(PsAttachmentTypes.IS_BLIGHT, true);
             applySpecialBlightBonuses(mob, difficulty, level);
+        }
+    }
+
+    private static void clearBlight(Mob mob) {
+        if (mob.hasData(PsAttachmentTypes.IS_BLIGHT)) {
+            mob.removeData(PsAttachmentTypes.IS_BLIGHT);
+        }
+        var scaleAttribute = mob.getAttribute(Attributes.SCALE);
+        if (scaleAttribute != null) {
+            scaleAttribute.removeModifier(GIANT_BLIGHT_MODIFIER_ID);
         }
     }
 
@@ -124,9 +139,9 @@ public class MobDifficulty {
         if (Config.COMMON.blightsMakeGiants.get() && mob.is(PsTags.EntityTypes.BLIGHTS_MAKE_GIANT)) {
             var attributeInstance = mob.getAttribute(Attributes.SCALE);
             if (attributeInstance != null) {
-                attributeInstance.addPermanentModifier(
+                attributeInstance.addOrReplacePermanentModifier(
                         new AttributeModifier(
-                                PowerScale.getId("giant_blight"),
+                                GIANT_BLIGHT_MODIFIER_ID,
                                 1.0,
                                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE
                         )

@@ -28,7 +28,11 @@ public class ScalingAttributeHelper {
     }
 
     private static void applyAttributeBoost(LivingEntity entity, DataHolder<ScalingAttribute> attribute, Double amount) {
-        var attributeInstance = entity.getAttribute(attribute.get().attribute());
+        // The scaling attribute may have been removed by a data pack; keep the stored value but skip it
+        var scalingAttribute = attribute.getNullable();
+        if (scalingAttribute == null) return;
+
+        var attributeInstance = entity.getAttribute(scalingAttribute.attribute());
         if (attributeInstance == null) return;
 
         // Get existing modifier value (to check for health increase)
@@ -60,11 +64,18 @@ public class ScalingAttributeHelper {
         Map<DataHolder<ScalingAttribute>, Double> immutableMap = player.getData(PsAttachmentTypes.BOOSTED_ATTRIBUTES);
         Map<DataHolder<ScalingAttribute>, Double> newMap = new HashMap<>();
         immutableMap.forEach((attribute, amount) -> {
-            var mutatorExpression = mutator.apply(attribute.get());
+            var scalingAttribute = attribute.getNullable();
+            if (scalingAttribute == null) {
+                // Removed by a data pack; keep the stored value in case it is added back later
+                newMap.put(attribute, amount);
+                return;
+            }
+            var mutatorExpression = mutator.apply(scalingAttribute);
+            // On an expression error, keep the current value rather than wiping the player's boost
             var newAmount = mutatorExpression
                     .withPlayer(player)
                     .with("value", amount)
-                    .evaluateDouble(0.0, player);
+                    .evaluateDouble(amount, player);
             newMap.put(attribute, newAmount);
             if (sendNotifications) {
                 notifyOfAttributeChange(player, attribute, amount, newAmount);

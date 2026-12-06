@@ -143,42 +143,25 @@ public class DataResourceManager<T> implements ResourceManagerReloadListener, It
     public void onResourceManagerReload(ResourceManager resourceManager) {
         Gson gson = (new GsonBuilder()).setPrettyPrinting().disableHtmlEscaping().create();
         Map<Identifier, Resource> resources = resourceManager.listResources(this.dataPath, s -> s.toString().endsWith(".json"));
-        if (resources.isEmpty()) return;
 
         synchronized (this.byKey) {
             this.byKey.clear();
+            this.values.clear();
             this.errorList.clear();
             this.logger.info(this.logMarker, "Reloading {} files", this.typeName);
 
-            String packName;
             for (Identifier id : resources.keySet()) {
                 String path = id.getPath().substring(this.dataPath.length() + 1, id.getPath().length() - ".json".length());
                 Identifier name = Identifier.fromNamespaceAndPath(id.getNamespace(), path);
 
                 Optional<Resource> resourceOptional = resourceManager.getResource(id);
                 if (resourceOptional.isPresent()) {
-                    Resource resource = resourceOptional.get();
-                    packName = resource.sourcePackId();
-                    JsonObject json = null;
+                    // Errors in one file are logged and reported to players, but must not abort the entire reload
                     try {
-                        var string = IOUtils.toString(resource.open(), StandardCharsets.UTF_8);
-                        json = GsonHelper.fromJson(gson, string, JsonObject.class);
-                    } catch (IOException ex) {
-                        this.logger.error(this.logMarker, "Could not read {}: {}", this.typeName, name, ex);
+                        loadResource(gson, name, resourceOptional.get());
+                    } catch (Exception ex) {
+                        this.logger.error(this.logMarker, "Could not load {} \"{}\"", this.typeName, name, ex);
                         this.errorList.add(name);
-                    }
-
-                    if (json == null) {
-                        this.logger.error(this.logMarker, "Could not load {} \"{}\" as it's null or empty", this.typeName, name);
-                    } else {
-                        var value = tryDecode(name, packName, json);
-                        validate(value, json);
-                        attachExtraData(value, packName, json);
-                        if (isResourceEnabled(value)) {
-                            tryAddObject(name, value);
-                        } else {
-                            this.logger.info("Skipping {} \"{}\" as it is disabled in the config", this.typeName, name);
-                        }
                     }
                 }
             }
@@ -192,6 +175,28 @@ public class DataResourceManager<T> implements ResourceManagerReloadListener, It
 
         this.logger.info(this.logMarker, "Decoded {} {}s", this.byKey.size(), this.typeName);
         validateAll();
+    }
+
+    private void loadResource(Gson gson, Identifier name, Resource resource) throws IOException {
+        String packName = resource.sourcePackId();
+        JsonObject json;
+        try (var inputStream = resource.open()) {
+            var string = IOUtils.toString(inputStream, StandardCharsets.UTF_8);
+            json = GsonHelper.fromJson(gson, string, JsonObject.class);
+        }
+
+        if (json == null) {
+            throw new JsonSyntaxException(this.typeName + " file is null or empty");
+        }
+
+        var value = tryDecode(name, packName, json);
+        validate(value, json);
+        attachExtraData(value, packName, json);
+        if (isResourceEnabled(value)) {
+            tryAddObject(name, value);
+        } else {
+            this.logger.info("Skipping {} \"{}\" as it is disabled in the config", this.typeName, name);
+        }
     }
 
     private void tryAddObject(Identifier id, T value) {

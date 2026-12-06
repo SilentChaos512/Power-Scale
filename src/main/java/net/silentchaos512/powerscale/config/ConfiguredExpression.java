@@ -2,6 +2,7 @@ package net.silentchaos512.powerscale.config;
 
 import com.ezylang.evalex.Expression;
 import com.ezylang.evalex.config.ExpressionConfiguration;
+import com.google.common.base.Suppliers;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.config.ModConfigEvent;
@@ -11,6 +12,7 @@ import net.silentchaos512.powerscale.evalex.function.*;
 
 import javax.annotation.Nullable;
 import java.util.*;
+import java.util.function.Supplier;
 
 @EventBusSubscriber
 public class ConfiguredExpression implements ExpressionExtension<ConfiguredExpression> {
@@ -24,7 +26,15 @@ public class ConfiguredExpression implements ExpressionExtension<ConfiguredExpre
         CONFIG_LIST.put(this.getDescription(), this);
     }
 
+    // The custom functions are stateless, so one configuration can be shared by all expressions
+    private static final Supplier<ExpressionConfiguration> DEFAULT_CONFIGURATION =
+            Suppliers.memoize(ConfiguredExpression::createDefaultExpressionConfiguration);
+
     public static ExpressionConfiguration getDefaultExpressionConfiguration() {
+        return DEFAULT_CONFIGURATION.get();
+    }
+
+    private static ExpressionConfiguration createDefaultExpressionConfiguration() {
         return ExpressionConfiguration.builder()
                 .binaryAllowed(true)
                 .build()

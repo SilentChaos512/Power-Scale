@@ -99,8 +99,9 @@ public class AttributeMutatorItem extends Item {
     }
 
     protected boolean canChangeAttribute(LivingEntity entity, AttributeMutator mutator) {
-        // TODO
-        return true;
+        // TODO: Check player bonus settings limits?
+        // The scaling attribute may not exist if it was removed by a data pack
+        return mutator.attribute().isPresent();
     }
 
     protected void playEffects(Level level, LivingEntity target) {

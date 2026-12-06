@@ -43,7 +43,7 @@ public class PowerLevelDisplayHandler {
         var viewEntity = Minecraft.getInstance().getCameraEntity();
         if (viewEntity == null) return;
 
-        var lookedAtEntity = rayTrace(viewEntity, 100);
+        var lookedAtEntity = rayTrace(viewEntity, Config.SERVER.powerLevelDisplayRange.get());
         if (lookedAtEntity == null) return;
 
         var powerLevel = lookedAtEntity.getData(PsAttachmentTypes.LEVEL);
