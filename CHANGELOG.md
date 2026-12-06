@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Config option to turn off cursed heart drops from peaceful mobs (`item.bonus_drops.peaceful_mobs_drop_cursed_hearts`)
 - `powerscale:start_crystal_cooldown` loot function, which starts the crystal drop cooldown for the killing player
 - `powerscale:peaceful_heart_drops_config` loot condition
+- `ADVANCEMENT_COUNT()` and `ADVANCEMENT_RATIO()` expression functions, for making difficulty depend on advancements unlocked. They can be used in any expression that has a player, such as `difficulty.player_difficulty.expression` (e.g. `value + 0.5 * ADVANCEMENT_COUNT()`). Only advancements shown on the advancement screen are counted, weighted by type with the new `difficulty.advancements.weight.*` configs (task 1, goal 2, challenge 5 by default). Default difficulty is unchanged.
 ### Changed
 - Arrow damage bonuses are now added as a flat amount when the arrow hits, instead of changing the arrow's base damage. The old method scaled inconsistently with arrow speed, so bonuses are now smaller than before at full draw. You may want to adjust the arrow power tonic amount and arrow damage scaling expressions.
 - The crystal drop cooldown is now only started by random crystal drops. Guaranteed drops from blights and bosses no longer trigger it. Data packs that override the `powerscale:bonus_drops/hostile` loot table must add the `powerscale:start_crystal_cooldown` function to their random crystal pool.
