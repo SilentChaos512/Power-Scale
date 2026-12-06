@@ -61,22 +61,32 @@ public class AlchemySetMenu extends AbstractContainerMenu {
             final int playerInventoryEnd = inventorySize + 27;
             final int playerHotbarEnd = playerInventoryEnd + 9;
 
-            if (index < 0 || index > 2) {
+            if (index >= inventorySize) {
+                // From player inventory: fuel, brew, or ingredient slot, depending on the item
+                boolean moved;
                 if (stack.is(PsTags.Items.ALCHEMY_FUELS)) {
-                    if (this.moveItemStackTo(itemstack1, 2, 3, false)) {
-                        return ItemStack.EMPTY;
-                    }
+                    moved = this.moveItemStackTo(itemstack1, AlchemySetBlockEntity.FUEL_SLOT, AlchemySetBlockEntity.FUEL_SLOT + 1, false);
                 } else if (stack.is(PsTags.Items.ALCHEMY_BREWS)) {
-                    if (!this.moveItemStackTo(itemstack1, 0, 1, false)) {
-                        return ItemStack.EMPTY;
-                    }
+                    moved = this.moveItemStackTo(itemstack1, AlchemySetBlockEntity.FLASK_SLOT, AlchemySetBlockEntity.FLASK_SLOT + 1, false);
                 } else {
-                    if (!this.moveItemStackTo(itemstack1, 1, 2, false)) {
-                        return ItemStack.EMPTY;
+                    moved = this.moveItemStackTo(itemstack1, AlchemySetBlockEntity.INGREDIENT_SLOT, AlchemySetBlockEntity.INGREDIENT_SLOT + 1, false);
+                }
+
+                if (!moved) {
+                    // Could not go into the alchemy set, so move between the main inventory and hotbar instead
+                    if (index < playerInventoryEnd) {
+                        moved = this.moveItemStackTo(itemstack1, playerInventoryEnd, playerHotbarEnd, false);
+                    } else {
+                        moved = this.moveItemStackTo(itemstack1, inventorySize, playerInventoryEnd, false);
                     }
                 }
+
+                if (!moved) {
+                    return ItemStack.EMPTY;
+                }
             } else {
-                if (!this.moveItemStackTo(itemstack1, inventorySize, playerInventoryEnd, true)) {
+                // From alchemy set to player inventory (including hotbar)
+                if (!this.moveItemStackTo(itemstack1, inventorySize, playerHotbarEnd, true)) {
                     return ItemStack.EMPTY;
                 }
 

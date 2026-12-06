@@ -36,6 +36,11 @@
           "name": "powerscale:wing_crystal"
         }
       ],
+      "functions": [
+        {
+          "function": "powerscale:start_crystal_cooldown"
+        }
+      ],
       "rolls": 1.0
     },
     {

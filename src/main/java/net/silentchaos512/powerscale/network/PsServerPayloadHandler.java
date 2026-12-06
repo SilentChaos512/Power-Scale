@@ -20,7 +20,7 @@ public class PsServerPayloadHandler {
     private static CompletableFuture<Void> handleData(final IPayloadContext ctx, Runnable handler) {
         return ctx.enqueueWork(handler)
                 .exceptionally(e -> {
-                    ctx.disconnect(Component.translatable("network.sad.failure", e.getMessage()));
+                    ctx.disconnect(Component.translatable("network.powerscale.failure", e.getMessage()));
                     return null;
                 });
     }

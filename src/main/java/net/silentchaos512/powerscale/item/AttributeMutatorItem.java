@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import net.silentchaos512.lib.util.MathUtils;
 import net.silentchaos512.powerscale.component.AttributeMutator;
 import net.silentchaos512.powerscale.core.resources.DataHolder;
 import net.silentchaos512.powerscale.core.scalingattribute.ScalingAttribute;
@@ -96,9 +97,15 @@ public class AttributeMutatorItem extends Item {
     }
 
     protected boolean canChangeAttribute(LivingEntity entity, AttributeMutator mutator) {
-        // TODO: Check player bonus settings limits?
         // The scaling attribute may not exist if it was removed by a data pack
-        return mutator.attribute().isPresent();
+        var scalingAttribute = mutator.attribute().getNullable();
+        if (scalingAttribute == null) return false;
+
+        // Do not allow the item to be used (and consumed) if the boost is already at its limit
+        Map<DataHolder<ScalingAttribute>, Double> boosts = entity.getData(PsAttachmentTypes.BOOSTED_ATTRIBUTES);
+        double currentBoost = boosts.getOrDefault(mutator.attribute(), 0.0);
+        double newBoost = ScalingAttributeHelper.clampBoost(entity, scalingAttribute, currentBoost + mutator.amount());
+        return !MathUtils.doublesEqual(currentBoost, newBoost);
     }
 
     protected void playEffects(Level level, LivingEntity target) {
@@ -110,8 +117,8 @@ public class AttributeMutatorItem extends Item {
     private static void boostAttribute(Level level, LivingEntity entity, AttributeMutator mutator) {
         Map<DataHolder<ScalingAttribute>, Double> immutableMap = entity.getData(PsAttachmentTypes.BOOSTED_ATTRIBUTES);
         var copiedMap = new HashMap<>(immutableMap);
-        var currentBoost = copiedMap.getOrDefault(mutator.attribute(), 0.0);
-        var newBoost = currentBoost + mutator.amount();
+        double currentBoost = copiedMap.getOrDefault(mutator.attribute(), 0.0);
+        double newBoost = ScalingAttributeHelper.clampBoost(entity, mutator.attribute().get(), currentBoost + mutator.amount());
         copiedMap.put(mutator.attribute(), newBoost);
         entity.setData(PsAttachmentTypes.BOOSTED_ATTRIBUTES, copiedMap);
         ScalingAttributeHelper.applyBoostedAttributes(entity);

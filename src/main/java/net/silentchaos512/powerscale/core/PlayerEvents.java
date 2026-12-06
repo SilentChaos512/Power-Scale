@@ -20,7 +20,6 @@ import net.silentchaos512.powerscale.network.payload.ClientDataUpdatePayload;
 import net.silentchaos512.powerscale.setup.PsAttachmentTypes;
 import net.silentchaos512.powerscale.setup.PsRegistries;
 
-import java.util.Objects;
 
 @EventBusSubscriber(bus = EventBusSubscriber.Bus.GAME, modid = PowerScale.MOD_ID)
 public class PlayerEvents {
@@ -86,7 +85,7 @@ public class PlayerEvents {
 
     private static void tryToApplyAttributeStartingValue(ScalingAttribute scalingAttribute, Player player) {
         double delta;
-        if (isMaxHealthAndUsingPlayerOverrideConfig(scalingAttribute)) {
+        if (ScalingAttributeHelper.isMaxHealthAndUsingPlayerOverrideConfig(scalingAttribute)) {
             // Max Health has a unique override config
             var baseValue = player.getAttributeBaseValue(Attributes.MAX_HEALTH);
             delta = Config.COMMON.playerStartingHealthOverride.get() - baseValue;
@@ -111,11 +110,5 @@ public class PlayerEvents {
                     )
             );
         }
-    }
-
-    private static boolean isMaxHealthAndUsingPlayerOverrideConfig(ScalingAttribute scalingAttribute) {
-        return Config.COMMON.playerStartingHealthOverride.get() > 0
-                && Attributes.MAX_HEALTH.isBound()
-                && scalingAttribute.attribute().is(Objects.requireNonNull(Attributes.MAX_HEALTH.getKey()));
     }
 }

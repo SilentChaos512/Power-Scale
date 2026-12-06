@@ -28,7 +28,7 @@ public final class PlayerDataCommand extends CommandBase {
                                                         )
                                         )
                                         .executes(
-                                                ctx -> runInfo(ctx, ctx.getSource().getPlayer())
+                                                ctx -> runInfo(ctx, ctx.getSource().getPlayerOrException())
                                         )
                         )
         );
