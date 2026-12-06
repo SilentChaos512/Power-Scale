@@ -3,6 +3,38 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Added
+- Port to Minecraft 26.1.2 / NeoForge 26.1.2
+- Config option to turn off cursed heart drops from peaceful mobs (`item.bonus_drops.peaceful_mobs_drop_cursed_hearts`)
+- `powerscale:start_crystal_cooldown` loot function, which starts the crystal drop cooldown for the killing player
+- `powerscale:peaceful_heart_drops_config` loot condition
+### Changed
+- Arrow damage bonuses are now added as a flat amount when the arrow hits, instead of changing the arrow's base damage. The old method scaled inconsistently with arrow speed, so bonuses are now smaller than before at full draw. You may want to adjust the arrow power tonic amount and arrow damage scaling expressions.
+- The crystal drop cooldown is now only started by random crystal drops. Guaranteed drops from blights and bosses no longer trigger it. Data packs that override the `powerscale:bonus_drops/hostile` loot table must add the `powerscale:start_crystal_cooldown` function to their random crystal pool.
+- Player bonus settings (`min_value` and `max_value`) are now enforced. A player's starting value plus their boost cannot go outside these limits. Tonics and crystals cannot be used when the boost is already at its limit.
+- Inline expressions in scaling attribute data files can now use the custom functions (`REDUCED_SCALING`, `LUNAR_CYCLES`, etc.). Previously, only config references could use them.
+- Mob levels are always at least 1, even if the minimum difficulty config is negative
+- Mobs that get a level late (missed by the spawn events) now respect the difficulty quick toggle and fire `SetMobDifficultyEvent`
+- `/ps_attributes <target> <attribute> set` now reports the value that was applied
+### Fixed
+- Incorrect mob positions used when calculating difficulty [#16]
+- Players becoming idle while standing still when idling is disabled (`time_until_idle = 0`)
+- Crash when resetting the difficulty of a giant blight. Re-rolled mobs also now lose their blight status correctly.
+- Player attribute boosts being reset to zero if a mutator expression has an error
+- Crash on kills, deaths, sleeping, or using items when a player has a boost for a scaling attribute that was removed by a data pack
+- A single bad scaling attribute file preventing the entire data pack reload. Errors are now logged and reported to players, and other files still load.
+- Removing all scaling attribute files not clearing the loaded scaling attributes
+- Jade repeatedly requesting mob data (and never showing a level) for mobs with a difficulty of zero
+- The power level display range config being ignored
+- Arrow damage bonuses overwriting the Power enchantment and other changes to arrow damage
+- Difficulty meter showing the wrong percentage in player mode
+- `/ps_attributes <target> <attribute> get` erroring if the target has no boost for that attribute
+- `/ps_player info` erroring when run from the server console
+- Alchemy Set continuing to brew (and use fuel) after the flask or ingredient is removed
+- Alchemy Set shift-clicking: fuel not moving correctly, and items not moving to or from the hotbar
+- Missing translation for a network error message
+
 ## [1.21.1-0.3.1] - 2026-04-07
 ### Added
 - `SetMobDifficultyEvent`, which allows other mods to make changes to the difficulty a mob spawns with.
