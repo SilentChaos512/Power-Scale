@@ -17,6 +17,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(PsBlocks.ALCHEMY_SET.get());
+                .add(PsBlocks.ALCHEMY_SET.getKey());
     }
 }

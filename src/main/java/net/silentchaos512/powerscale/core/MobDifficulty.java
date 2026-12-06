@@ -3,7 +3,7 @@ package net.silentchaos512.powerscale.core;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -129,7 +129,7 @@ public class MobDifficulty {
         if ((Config.COMMON.blightsStrikeWithLightning.get() && mob.is(PsTags.EntityTypes.BLIGHTS_STRIKE_WITH_LIGHTNING))
                 || (Config.COMMON.blightsSuperchargeCreepers.get() && mob instanceof Creeper)) {
             var currentHealth = mob.getHealth();
-            mob.thunderHit(serverLevel, new LightningBolt(EntityType.LIGHTNING_BOLT, serverLevel));
+            mob.thunderHit(serverLevel, new LightningBolt(EntityTypes.LIGHTNING_BOLT, serverLevel));
             mob.setRemainingFireTicks(0);
             mob.setHealth(currentHealth);
         }

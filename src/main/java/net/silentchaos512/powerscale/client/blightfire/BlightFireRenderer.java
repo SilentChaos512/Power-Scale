@@ -4,11 +4,10 @@ import com.google.common.reflect.TypeToken;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.sprite.AtlasManager;
@@ -50,14 +49,14 @@ public class BlightFireRenderer {
     public static void onRenderMob(RenderLivingEvent.Pre<Mob, ? extends LivingEntityRenderState, ?> event) {
         if (isBlight(event.getRenderState())) {
             var mc = Minecraft.getInstance();
-            var cameraRenderState = mc.gameRenderer.getGameRenderState().levelRenderState.cameraRenderState;
+            var cameraRenderState = mc.gameRenderer.gameRenderState().levelRenderState.cameraRenderState;
             var rotation = Mth.rotationAroundAxis(Mth.Y_AXIS, cameraRenderState.orientation, new Quaternionf());
-            renderFlame(
-                    event.getPoseStack().last().copy(),
-                    mc.renderBuffers().bufferSource(),
-                    event.getRenderState(),
-                    rotation,
-                    mc.getAtlasManager()
+            var renderState = event.getRenderState();
+            var atlasManager = mc.getAtlasManager();
+            event.getSubmitNodeCollector().submitCustomGeometry(
+                    event.getPoseStack(),
+                    RenderTypes.entityCutoutCull(TextureAtlas.LOCATION_BLOCKS),
+                    (pose, consumer) -> renderFlame(pose.copy(), consumer, renderState, rotation, atlasManager)
             );
         }
     }
@@ -67,7 +66,7 @@ public class BlightFireRenderer {
     }
 
     // Largely copied from net.minecraft.client.renderer.feature.FlameFeatureRenderer
-    private static void renderFlame(PoseStack.Pose pose, MultiBufferSource bufferSource, EntityRenderState renderState, Quaternionf rotation, AtlasManager atlasManager) {
+    private static void renderFlame(PoseStack.Pose pose, VertexConsumer vertexconsumer, EntityRenderState renderState, Quaternionf rotation, AtlasManager atlasManager) {
         TextureAtlasSprite fire1 = atlasManager.get(FIRE_0);
         TextureAtlasSprite fire2 = atlasManager.get(FIRE_1);
         float f = renderState.boundingBoxWidth * 1.4F;
@@ -81,7 +80,7 @@ public class BlightFireRenderer {
         float f5 = 0.0F;
         int i = 0;
 
-        for (VertexConsumer vertexconsumer = bufferSource.getBuffer(Sheets.cutoutBlockSheet()); f3 > 0.0F; i++) {
+        for (; f3 > 0.0F; i++) {
             TextureAtlasSprite fireSprite = i % 2 == 0 ? fire1 : fire2;
             float f6 = fireSprite.getU0();
             float f7 = fireSprite.getV0();
