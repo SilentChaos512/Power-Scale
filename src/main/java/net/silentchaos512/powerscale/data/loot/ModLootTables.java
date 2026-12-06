@@ -1,39 +1,21 @@
 package net.silentchaos512.powerscale.data.loot;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.WritableRegistry;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.loot.LootTableProvider;
-import net.minecraft.data.loot.packs.VanillaLootTableProvider;
-import net.minecraft.util.ProblemReporter;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.ValidationContextSource;
+import net.minecraft.data.loot.LootTableProvider.SubProviderEntry;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.neoforged.neoforge.data.event.DatapackRegistryGatherer;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-
-public class ModLootTables extends LootTableProvider {
-    public ModLootTables(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pRegistries) {
-        super(
-                pOutput,
-                Collections.emptySet(),
-                VanillaLootTableProvider.create(pOutput, pRegistries).getTables(),
-                pRegistries
-        );
+/**
+ * Loot tables are a reloadable datapack registry as of 26.3, so they are gathered in
+ * {@link net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent} instead of being a standalone provider.
+ */
+public final class ModLootTables {
+    private ModLootTables() {
     }
 
-    @Override
-    public List<SubProviderEntry> getTables() {
-        return List.of(
+    public static DatapackRegistryGatherer gather(DatapackRegistryGatherer gatherer) {
+        return gatherer.lootTable(
                 new SubProviderEntry(BlockLootTables::new, LootContextParamSets.BLOCK),
                 new SubProviderEntry(EntityLootTables::new, LootContextParamSets.ENTITY)
         );
-    }
-
-    @Override
-    protected void validate(WritableRegistry<LootTable> tables, ValidationContextSource validationContext, ProblemReporter.Collector problems) {
-        // Don't validate against built-in tables
     }
 }

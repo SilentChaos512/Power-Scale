@@ -1,9 +1,10 @@
 package net.silentchaos512.powerscale.data.crafting;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.neoforged.neoforge.common.Tags;
 import net.silentchaos512.lib.data.recipe.LibRecipeProvider;
 import net.silentchaos512.powerscale.PowerScale;
@@ -12,8 +13,8 @@ import net.silentchaos512.powerscale.setup.PsItems;
 import net.silentchaos512.powerscale.setup.PsTags;
 
 public class ModRecipesProvider extends LibRecipeProvider {
-    public ModRecipesProvider(HolderLookup.Provider registries, RecipeOutput recipeOutput) {
-        super(registries, recipeOutput, PowerScale.MOD_ID);
+    public ModRecipesProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+        super(recipeOutput, advancementOutput, PowerScale.MOD_ID);
     }
 
     @Override
@@ -32,9 +33,9 @@ public class ModRecipesProvider extends LibRecipeProvider {
         shaped(RecipeCategory.MISC, PsItems.FLASK, 2)
                 .pattern("#/#")
                 .pattern(" # ")
-                .define('#', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                .define('#', Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
                 .define('/', PsTags.Items.FLASK_GEMS)
-                .unlockedBy("has_item", has(Tags.Items.GLASS_BLOCKS_COLORLESS))
+                .unlockedBy("has_item", has(Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item()))
                 .save(output);
 
         shaped(RecipeCategory.MISC, PsBlocks.ALCHEMY_SET)

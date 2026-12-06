@@ -19,7 +19,7 @@ public class CrystalDropWithCooldown implements LootItemCondition {
 
     @Override
     public boolean test(LootContext lootContext) {
-        Entity entity = lootContext.getOptionalParameter(LootContextParams.ATTACKING_ENTITY);
+        Entity entity = lootContext.getOptional(LootContextParams.ATTACKING_ENTITY);
         return entity instanceof Player && entity.getData(PsAttachmentTypes.CRYSTAL_DROP_COOLDOWN) <= 0;
     }
 

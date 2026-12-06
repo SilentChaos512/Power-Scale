@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "powerscale:difficulty_meter"
+        "recipes": "powerscale:difficulty_meter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

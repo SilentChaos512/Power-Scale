@@ -3,7 +3,7 @@ package net.silentchaos512.powerscale.loot.condition;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.world.level.storage.loot.IntRange;
+import net.minecraft.world.level.storage.loot.IntRangePredicate;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -12,14 +12,14 @@ import net.silentchaos512.powerscale.setup.PsAttachmentTypes;
 import java.util.Optional;
 
 public record MobProperties(
-        Optional<IntRange> level,
-        Optional<IntRange> difficulty,
+        Optional<IntRangePredicate> level,
+        Optional<IntRangePredicate> difficulty,
         Optional<Boolean> isBlight
 ) implements LootItemCondition {
     public static final MapCodec<MobProperties> CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(
-                    IntRange.CODEC.optionalFieldOf("level").forGetter(p -> p.level),
-                    IntRange.CODEC.optionalFieldOf("difficulty").forGetter(p -> p.difficulty),
+                    IntRangePredicate.CODEC.optionalFieldOf("level").forGetter(p -> p.level),
+                    IntRangePredicate.CODEC.optionalFieldOf("difficulty").forGetter(p -> p.difficulty),
                     Codec.BOOL.optionalFieldOf("is_blight").forGetter(p -> p.isBlight)
             ).apply(instance, MobProperties::new)
     );
@@ -31,7 +31,7 @@ public record MobProperties(
 
     @Override
     public boolean test(LootContext lootContext) {
-        var entity = lootContext.getOptionalParameter(LootContextParams.THIS_ENTITY);
+        var entity = lootContext.getOptional(LootContextParams.THIS_ENTITY);
         if (entity == null) {
             return false;
         }

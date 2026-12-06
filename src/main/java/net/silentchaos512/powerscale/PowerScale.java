@@ -32,9 +32,10 @@ public class PowerScale {
         NeoForge.EVENT_BUS.addListener(this::onAddReloadListener);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
-        modContainer.registerConfig(ModConfig.Type.COMMON, Config.COMMON_SPEC);
+        // COMMON and SERVER were renamed to LOCAL and SYNCED in FML 12. Keep the old file names so existing configs are still read.
+        modContainer.registerConfig(ModConfig.Type.LOCAL, Config.COMMON_SPEC, MOD_ID + "-common.toml");
         modContainer.registerConfig(ModConfig.Type.CLIENT, Config.CLIENT_SPEC);
-        modContainer.registerConfig(ModConfig.Type.SERVER, Config.SERVER_SPEC);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, Config.SERVER_SPEC, MOD_ID + "-server.toml");
 
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             new PowerScale.Client(modContainer);

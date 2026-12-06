@@ -1,40 +1,42 @@
 package net.silentchaos512.powerscale.data.loot;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.storage.loot.IntRange;
+import net.minecraft.world.level.storage.loot.IntRangePredicate;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.silentchaos512.powerscale.core.EntityGroups;
 import net.silentchaos512.powerscale.loot.condition.*;
 import net.silentchaos512.powerscale.loot.function.StartCrystalCooldownFunction;
 import net.silentchaos512.powerscale.setup.PsItems;
 
 import java.util.Optional;
-import java.util.function.BiConsumer;
 
 public class EntityLootTables implements LootTableSubProvider {
-    private final HolderLookup.Provider registries;
+    private final LootTableSubProvider.Context output;
+    private final HolderGetter<Enchantment> enchantments;
 
-    public EntityLootTables(HolderLookup.Provider registries) {
-        this.registries = registries;
+    public EntityLootTables(LootTableSubProvider.Context output) {
+        this.output = output;
+        this.enchantments = output.lookup(Registries.ENCHANTMENT);
     }
 
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    public void run() {
         output.accept(
                 EntityGroups.HOSTILE.getLootTable(),
                 LootTable.lootTable()
                         .withPool(
                                 // Always with random chance
                                 LootPool.lootPool()
-                                        .when(CrystalDropChanceConfig.configWithLootingBonus(registries))
+                                        .when(CrystalDropChanceConfig.configWithLootingBonus(enchantments))
                                         .when(CrystalDropWithCooldown.builder())
                                         .when(LootItemKilledByPlayerCondition.killedByPlayer())
                                         // Only random drops trigger the cooldown
@@ -59,10 +61,10 @@ public class EntityLootTables implements LootTableSubProvider {
                         .withPool(
                                 // High difficulty level with random chance
                                 LootPool.lootPool()
-                                        .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(registries, 0.06f, 0.005f))
+                                        .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.06f, 0.005f))
                                         .when(LootItemKilledByPlayerCondition.killedByPlayer())
                                         .when(() -> new MobProperties(
-                                                Optional.of(IntRange.lowerBound(70)),
+                                                Optional.of(IntRangePredicate.lowerBound(70)),
                                                 Optional.empty(),
                                                 Optional.empty()
                                         ))
@@ -74,7 +76,7 @@ public class EntityLootTables implements LootTableSubProvider {
                         .withPool(
                                 // Blights only
                                 LootPool.lootPool()
-                                        .setRolls(UniformGenerator.between(2, 4))
+                                        .setRolls(ContextIntProviders.between(2, 4))
                                         .when(LootItemKilledByPlayerCondition.killedByPlayer())
                                         .when(BlightCrystalDropConfig.builder())
                                         .when(() -> new MobProperties(
@@ -109,7 +111,7 @@ public class EntityLootTables implements LootTableSubProvider {
                 LootTable.lootTable()
                         .withPool(
                                 LootPool.lootPool()
-                                        .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(registries, 0.06f, 0.005f))
+                                        .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(enchantments, 0.06f, 0.005f))
                                         .when(LootItemKilledByPlayerCondition.killedByPlayer())
                                         .when(PeacefulHeartDropConfig.builder())
                                         .add(
@@ -122,7 +124,7 @@ public class EntityLootTables implements LootTableSubProvider {
                 LootTable.lootTable()
                         .withPool(
                                 LootPool.lootPool()
-                                        .setRolls(UniformGenerator.between(4, 6))
+                                        .setRolls(ContextIntProviders.between(4, 6))
                                         .when(LootItemKilledByPlayerCondition.killedByPlayer())
                                         .when(BossCrystalDropConfig.builder())
                                         .add(

@@ -2,18 +2,21 @@
   "type": "minecraft:entity",
   "pools": [
     {
-      "conditions": [
-        {
-          "condition": "powerscale:crystal_drop_chance_config",
-          "enchantment": "minecraft:looting"
-        },
-        {
-          "condition": "powerscale:crystal_drop_with_cooldown"
-        },
-        {
-          "condition": "minecraft:killed_by_player"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "powerscale:crystal_drop_chance_config",
+            "enchantment": "minecraft:looting"
+          },
+          {
+            "type": "powerscale:crystal_drop_with_cooldown"
+          },
+          {
+            "type": "minecraft:killed_by_player"
+          }
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -35,35 +38,36 @@
           "name": "powerscale:wing_crystal"
         }
       ],
-      "functions": [
-        {
-          "function": "powerscale:start_crystal_cooldown"
-        }
-      ],
-      "rolls": 1.0
+      "modifier": {
+        "type": "powerscale:start_crystal_cooldown"
+      },
+      "rolls": 1
     },
     {
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance_with_enchanted_bonus",
-          "enchanted_chance": {
-            "type": "minecraft:linear",
-            "base": 0.065,
-            "per_level_above_first": 0.005
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:random_chance_with_enchanted_bonus",
+            "enchanted_chance": {
+              "type": "minecraft:linear",
+              "base": 0.065,
+              "per_level_above_first": 0.005
+            },
+            "enchantment": "minecraft:looting",
+            "unenchanted_chance": 0.06
           },
-          "enchantment": "minecraft:looting",
-          "unenchanted_chance": 0.06
-        },
-        {
-          "condition": "minecraft:killed_by_player"
-        },
-        {
-          "condition": "powerscale:mob_properties",
-          "level": {
-            "min": 70.0
+          {
+            "type": "minecraft:killed_by_player"
+          },
+          {
+            "type": "powerscale:mob_properties",
+            "level": {
+              "min": 70
+            }
           }
-        }
-      ],
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -71,21 +75,24 @@
           "weight": 3
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "conditions": [
-        {
-          "condition": "minecraft:killed_by_player"
-        },
-        {
-          "condition": "powerscale:blight_crystal_drops_config"
-        },
-        {
-          "condition": "powerscale:mob_properties",
-          "is_blight": true
-        }
-      ],
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:killed_by_player"
+          },
+          {
+            "type": "powerscale:blight_crystal_drops_config"
+          },
+          {
+            "type": "powerscale:mob_properties",
+            "is_blight": true
+          }
+        ]
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -114,8 +121,8 @@
       ],
       "rolls": {
         "type": "minecraft:uniform",
-        "max": 4.0,
-        "min": 2.0
+        "max": 4,
+        "min": 2
       }
     }
   ],

@@ -4,6 +4,7 @@ import com.google.common.base.Suppliers;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
@@ -14,6 +15,7 @@ import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import net.silentchaos512.powerscale.core.EntityGroups;
 
+import java.util.Optional;
 import java.util.function.Supplier;
 
 public class BonusDropsLootModifier extends LootModifier {
@@ -23,7 +25,7 @@ public class BonusDropsLootModifier extends LootModifier {
             )
     );
 
-    public BonusDropsLootModifier(LootItemCondition[] conditions, int priority) {
+    public BonusDropsLootModifier(Optional<Holder<LootItemCondition>> conditions, int priority) {
         super(conditions, priority);
     }
 
@@ -34,7 +36,7 @@ public class BonusDropsLootModifier extends LootModifier {
 
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
-        Entity thisEntity = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
+        Entity thisEntity = context.getOptional(LootContextParams.THIS_ENTITY);
         if (thisEntity == null) {
             return generatedLoot;
         }

@@ -1,6 +1,5 @@
 package net.silentchaos512.powerscale.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -27,7 +26,6 @@ import net.silentchaos512.powerscale.setup.PsBlockEntityTypes;
 import javax.annotation.Nullable;
 
 public class AlchemySetBlock extends BaseEntityBlock {
-    public static final MapCodec<AlchemySetBlock> CODEC = simpleCodec(AlchemySetBlock::new);
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty HAS_FLASK = BooleanProperty.create("has_flask");
     private static final VoxelShape SHAPE = Block.box(2, 0, 2, 14, 8, 14);
@@ -39,11 +37,6 @@ public class AlchemySetBlock extends BaseEntityBlock {
                         .setValue(FACING, Direction.SOUTH)
                         .setValue(HAS_FLASK, false)
         );
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
     }
 
     @Nullable

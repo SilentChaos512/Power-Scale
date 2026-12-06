@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "powerscale:alchemy_powder"
+        "recipes": "powerscale:alchemy_powder"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

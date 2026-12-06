@@ -3,8 +3,7 @@ package net.silentchaos512.powerscale.loot.condition;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -31,7 +30,7 @@ public record CrystalDropChanceConfig(
 
     @Override
     public boolean test(LootContext lootContext) {
-        Entity entity = lootContext.getOptionalParameter(LootContextParams.ATTACKING_ENTITY);
+        Entity entity = lootContext.getOptional(LootContextParams.ATTACKING_ENTITY);
         int enchantmentLevel = entity instanceof LivingEntity livingentity ? EnchantmentHelper.getEnchantmentLevel(this.enchantment, livingentity) : 0;
         float baseChance = Config.COMMON.crystalDropChance.get().floatValue();
         float enchantedBonusPerLevel = Config.COMMON.crystalDropChanceLootingBonus.get().floatValue();
@@ -39,8 +38,7 @@ public record CrystalDropChanceConfig(
         return lootContext.getRandom().nextFloat() < chance;
     }
 
-    public static LootItemCondition.Builder configWithLootingBonus(HolderLookup.Provider registries) {
-        HolderLookup.RegistryLookup<Enchantment> registryLookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
-        return () -> new CrystalDropChanceConfig(registryLookup.getOrThrow(Enchantments.LOOTING));
+    public static LootItemCondition.Builder configWithLootingBonus(HolderGetter<Enchantment> enchantments) {
+        return () -> new CrystalDropChanceConfig(enchantments.getOrThrow(Enchantments.LOOTING));
     }
 }

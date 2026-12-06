@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Port to Minecraft 26.1.2 / NeoForge 26.1.2
 - Port to Minecraft 26.2 / NeoForge 26.2
+- Port to Minecraft 26.3 / NeoForge 26.3
 - Config option to turn off cursed heart drops from peaceful mobs (`item.bonus_drops.peaceful_mobs_drop_cursed_hearts`)
 - `powerscale:start_crystal_cooldown` loot function, which starts the crystal drop cooldown for the killing player
 - `powerscale:peaceful_heart_drops_config` loot condition

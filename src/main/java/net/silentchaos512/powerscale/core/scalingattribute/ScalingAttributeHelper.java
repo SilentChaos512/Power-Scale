@@ -54,7 +54,7 @@ public class ScalingAttributeHelper {
     public static boolean isMaxHealthAndUsingPlayerOverrideConfig(ScalingAttribute scalingAttribute) {
         return Config.COMMON.playerStartingHealthOverride.get() > 0
                 && Attributes.MAX_HEALTH.isBound()
-                && scalingAttribute.attribute().is(Objects.requireNonNull(Attributes.MAX_HEALTH.getKey()));
+                && scalingAttribute.attribute().is(Objects.requireNonNull(Attributes.MAX_HEALTH.key()));
     }
 
     public static void applyBoostedAttributes(LivingEntity entity) {

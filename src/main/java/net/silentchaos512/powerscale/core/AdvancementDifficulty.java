@@ -97,7 +97,7 @@ public final class AdvancementDifficulty {
 
         double of(AdvancementHolder holder) {
             return holder.value().display()
-                    .map(display -> of(display.getType()))
+                    .map(display -> of(display.type()))
                     .orElse(0.0);
         }
 

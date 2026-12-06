@@ -20,25 +20,25 @@ public class ModItemTagsProvider extends LibItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(PsTags.Items.ALCHEMY_BREWS)
-                .add(PsItems.HEALTH_BOOSTER_TONIC.getKey())
-                .add(PsItems.POWER_BOOSTER_TONIC.getKey())
-                .add(PsItems.ARROW_POWER_BOOSTER_TONIC.getKey())
-                .add(PsItems.SPEED_BOOSTER_TONIC.getKey())
-                .add(PsItems.ARDUOUS_BREW.getKey())
-                .add(PsItems.LANGUID_BREW.getKey())
-                .add(PsItems.MELLOW_BREW.getKey())
-                .add(PsItems.TORPID_BREW.getKey())
-                .add(PsItems.PRETENTIOUS_BREW.getKey())
-                .add(PsItems.WATER_FLASK.getKey());
+                .add(PsItems.HEALTH_BOOSTER_TONIC.key())
+                .add(PsItems.POWER_BOOSTER_TONIC.key())
+                .add(PsItems.ARROW_POWER_BOOSTER_TONIC.key())
+                .add(PsItems.SPEED_BOOSTER_TONIC.key())
+                .add(PsItems.ARDUOUS_BREW.key())
+                .add(PsItems.LANGUID_BREW.key())
+                .add(PsItems.MELLOW_BREW.key())
+                .add(PsItems.TORPID_BREW.key())
+                .add(PsItems.PRETENTIOUS_BREW.key())
+                .add(PsItems.WATER_FLASK.key());
 
         tag(PsTags.Items.ALCHEMY_FUELS)
-                .add(PsItems.ALCHEMY_POWDER.getKey());
+                .add(PsItems.ALCHEMY_POWDER.key());
 
         tag(PsTags.Items.CRYSTALS)
-                .add(PsItems.HEART_CRYSTAL.getKey())
-                .add(PsItems.POWER_CRYSTAL.getKey())
-                .add(PsItems.ARCHER_CRYSTAL.getKey())
-                .add(PsItems.WING_CRYSTAL.getKey());
+                .add(PsItems.HEART_CRYSTAL.key())
+                .add(PsItems.POWER_CRYSTAL.key())
+                .add(PsItems.ARCHER_CRYSTAL.key())
+                .add(PsItems.WING_CRYSTAL.key());
 
         tag(PsTags.Items.FLASK_GEMS)
                 .addTag(Tags.Items.GEMS_AMETHYST)

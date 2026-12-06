@@ -1,7 +1,7 @@
 package net.silentchaos512.powerscale.data.loot;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 import net.silentchaos512.powerscale.setup.PsBlocks;
@@ -9,8 +9,8 @@ import net.silentchaos512.powerscale.setup.PsBlocks;
 import java.util.Collections;
 
 public class BlockLootTables extends BlockLootSubProvider {
-    protected BlockLootTables(HolderLookup.Provider pRegistries) {
-        super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), pRegistries);
+    protected BlockLootTables(LootTableSubProvider.Context output) {
+        super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags(), output);
     }
 
     @Override
