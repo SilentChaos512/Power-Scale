@@ -16,7 +16,6 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.util.GsonHelper;
-import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.silentchaos512.powerscale.network.payload.DataResourcesPayload;
 import org.apache.commons.io.IOUtils;
@@ -44,7 +43,6 @@ public class DataResourceManager<T> implements ResourceManagerReloadListener, It
     private final String modName;
     private final Map<ResourceLocation, T> byKey = Collections.synchronizedMap(new LinkedHashMap<>());
     private final Map<T, ResourceLocation> byValue = Collections.synchronizedMap(new LinkedHashMap<>());
-    private final List<T> values = new ArrayList<>();
     private final Collection<ResourceLocation> errorList = new ArrayList<>();
     private final Codec<T> byNameCodec;
 
@@ -111,10 +109,6 @@ public class DataResourceManager<T> implements ResourceManagerReloadListener, It
         });
     }
 
-    public Optional<T> getRandom(RandomSource random) {
-        return Util.getRandomSafe(this.values, random);
-    }
-
     public boolean containsKey(ResourceLocation name) {
         return this.byKey.containsKey(name);
     }
@@ -146,7 +140,6 @@ public class DataResourceManager<T> implements ResourceManagerReloadListener, It
 
         synchronized (this.byKey) {
             this.byKey.clear();
-            this.values.clear();
             this.errorList.clear();
             this.logger.info(this.logMarker, "Reloading {} files", this.typeName);
 
@@ -204,7 +197,6 @@ public class DataResourceManager<T> implements ResourceManagerReloadListener, It
             throw new IllegalArgumentException("Duplicate " + this.typeName + ": " + id);
         } else {
             this.byKey.put(id, value);
-            this.values.add(value);
         }
     }
 
@@ -240,11 +232,7 @@ public class DataResourceManager<T> implements ResourceManagerReloadListener, It
         }
         synchronized (this.byValue) {
             this.byValue.clear();
-            this.values.clear();
-            this.byKey.forEach((key, value) -> {
-                this.byValue.put(value, key);
-                this.values.add(value);
-            });
+            this.byKey.forEach((key, value) -> this.byValue.put(value, key));
         }
         this.logger.info(this.logMarker, "Received {} {}s from server", this.byKey.size(), this.typeName);
     }
