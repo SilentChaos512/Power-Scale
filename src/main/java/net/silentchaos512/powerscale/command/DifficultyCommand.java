@@ -119,10 +119,7 @@ public class DifficultyCommand extends CommandBase {
         for (var entity : entities) {
             var clampedResult = DifficultyUtil.setDifficultyClamped(entity, value);
             sendInfoLine(context.getSource(), "Set " + entity.getName().getString() + "'s difficulty to", "%.3f", clampedResult);
-
-            if (entity instanceof ServerPlayer serverPlayer) {
-                PlayerEvents.sendClientUpdate(serverPlayer);
-            }
+            sendClientUpdateIfPlayer(entity);
         }
         return 1;
     }
@@ -132,8 +129,15 @@ public class DifficultyCommand extends CommandBase {
             var newValue = DifficultyUtil.getDifficulty(entity) + value;
             var clampedResult = DifficultyUtil.setDifficultyClamped(entity, newValue);
             sendInfoLine(context.getSource(), "Set " + entity.getName().getString() + "'s difficulty to", "%.3f", clampedResult);
+            sendClientUpdateIfPlayer(entity);
         }
         return 1;
+    }
+
+    private static void sendClientUpdateIfPlayer(Entity entity) {
+        if (entity instanceof ServerPlayer serverPlayer) {
+            PlayerEvents.sendClientUpdate(serverPlayer);
+        }
     }
 
     private static int resetDifficulty(CommandContext<CommandSourceStack> context, Collection<? extends Entity> entities) {
@@ -141,6 +145,7 @@ public class DifficultyCommand extends CommandBase {
             DifficultyUtil.resetDifficulty(entity);
             var newValue = DifficultyUtil.getDifficulty(entity);
             sendInfoLine(context.getSource(), "Reset " + entity.getScoreboardName() + "'s difficulty to", "%.3f", newValue);
+            sendClientUpdateIfPlayer(entity);
         }
         return 1;
     }

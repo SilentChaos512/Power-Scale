@@ -6,10 +6,15 @@ public record ClientData(
         float playerDifficulty,
         float localDifficulty
 ) {
-    private static ClientData data = new ClientData(0f, 0f);
+    private static final ClientData EMPTY = new ClientData(0f, 0f);
+    private static ClientData data = EMPTY;
 
     public static ClientData get() {
         return data;
+    }
+
+    public static void reset() {
+        data = EMPTY;
     }
 
     public static void update(ClientDataUpdatePayload payload) {

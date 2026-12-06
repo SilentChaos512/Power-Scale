@@ -23,13 +23,18 @@ import net.silentchaos512.powerscale.setup.PsRegistries;
 public class PlayerEvents {
     @SubscribeEvent
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-        var player = event.getEntity();
-        if (!player.level().isClientSide()) {
-            // Set up initial scaling attribute values
-            for (ScalingAttribute scalingAttribute : PsRegistries.SCALING_ATTRIBUTE) {
-                tryToApplyAttributeStartingValue(scalingAttribute, player);
-            }
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+
+        // Report any data resources that failed to load
+        PsRegistries.SCALING_ATTRIBUTE.getErrorMessages(player).forEach(player::sendSystemMessage);
+
+        // Set up initial scaling attribute values
+        for (ScalingAttribute scalingAttribute : PsRegistries.SCALING_ATTRIBUTE) {
+            tryToApplyAttributeStartingValue(scalingAttribute, player);
         }
+
+        // Send difficulty values to the client after everything is set up
+        sendClientUpdate(player);
     }
 
     @SubscribeEvent

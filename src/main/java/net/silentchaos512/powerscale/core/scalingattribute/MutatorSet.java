@@ -4,10 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
 import net.silentchaos512.powerscale.config.ScalingAttributeConfigSet;
 import net.silentchaos512.powerscale.evalex.ExpressionExtension;
-import net.silentchaos512.powerscale.evalex.ExpressionWrapper;
 
 public record MutatorSet(
         ExpressionExtension<?> onMobKill,
@@ -43,15 +41,6 @@ public record MutatorSet(
                 configSet.onBossKill(),
                 configSet.onDeath(),
                 configSet.onSleep()
-        );
-    }
-
-    public static MutatorSet noChanges(Identifier id) {
-        return new MutatorSet(
-                ExpressionWrapper.of("value"),
-                ExpressionWrapper.of("value"),
-                ExpressionWrapper.of("value"),
-                ExpressionWrapper.of("value")
         );
     }
 }

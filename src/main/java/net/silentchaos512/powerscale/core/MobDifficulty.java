@@ -12,7 +12,6 @@ import net.minecraft.world.entity.monster.Creeper;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
@@ -22,7 +21,6 @@ import net.silentchaos512.powerscale.PowerScale;
 import net.silentchaos512.powerscale.api.event.SetMobDifficultyEvent;
 import net.silentchaos512.powerscale.core.scalingattribute.ScalingAttribute;
 import net.silentchaos512.powerscale.network.payload.MobDataPayload;
-import net.silentchaos512.powerscale.network.payload.RequestMobDataPayload;
 import net.silentchaos512.powerscale.setup.PsAttachmentTypes;
 import net.silentchaos512.powerscale.setup.PsRegistries;
 import net.silentchaos512.powerscale.setup.PsTags;
@@ -48,20 +46,10 @@ public class MobDifficulty {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onEntityTick(EntityTickEvent.Post event) {
         var entity = event.getEntity();
-        var isClientSide = entity.level().isClientSide();
-        // Occasionally check for mobs with missing levels
-        if (!isClientSide && entity.tickCount % 200 == 0 && entity instanceof Mob mob) {
+        // Occasionally check for mobs with missing levels. Client-side data requests are handled in ClientEvents.
+        if (!entity.level().isClientSide() && entity.tickCount % 200 == 0 && entity instanceof Mob mob) {
             // Mob may somehow be missing a level. This respects the quick toggle config and fires SetMobDifficultyEvent.
             trySetDifficultyLevelAndAttributes(mob);
-        }
-
-        // On the client, request mob data from the server (needed to see mob levels with spyglass, Jade, etc.)
-        // This is also necessary for blight fires to render
-        if (!entity.hasData(PsAttachmentTypes.LEVEL) && entity instanceof Mob mob && isClientSide) {
-            if (PowerScale.detailedLogging()) {
-                PowerScale.LOGGER.debug("Requesting missing data from {} {}", mob.getId(), mob);
-            }
-            ClientPacketDistributor.sendToServer(new RequestMobDataPayload(mob));
         }
     }
 

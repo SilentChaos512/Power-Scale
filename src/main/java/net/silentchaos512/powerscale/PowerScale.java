@@ -8,15 +8,12 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.silentchaos512.powerscale.client.renderer.properties.DifficultyRatioItemModelProperty;
 import net.silentchaos512.powerscale.setup.PsRegistries;
 import net.silentchaos512.powerscale.setup.Registration;
@@ -30,14 +27,9 @@ public class PowerScale {
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
 
     public PowerScale(IEventBus modEventBus, ModContainer modContainer) {
-        modEventBus.addListener(this::commonSetup);
-
         Registration.register(modEventBus);
 
-        NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.addListener(this::onAddReloadListener);
-
-        modEventBus.addListener(this::addCreative);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.COMMON_SPEC);
@@ -51,16 +43,6 @@ public class PowerScale {
 
     private void onAddReloadListener(AddServerReloadListenersEvent event) {
         event.addListener(getId("scaling_attribute"), PsRegistries.SCALING_ATTRIBUTE);
-    }
-
-    private void commonSetup(final FMLCommonSetupEvent event) {
-    }
-
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-    }
-
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {
     }
 
     @EventBusSubscriber(value = Dist.CLIENT)
