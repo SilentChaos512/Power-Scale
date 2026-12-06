@@ -68,6 +68,9 @@ public class Config {
         public final ModConfigSpec.DoubleValue difficultyPeacefulMin;
         public final ModConfigSpec.DoubleValue difficultyLocalMax;
         public final ModConfigSpec.DoubleValue difficultyLocalMin;
+        public final ModConfigSpec.DoubleValue advancementWeightTask;
+        public final ModConfigSpec.DoubleValue advancementWeightGoal;
+        public final ModConfigSpec.DoubleValue advancementWeightChallenge;
 
         public final ModConfigSpec.BooleanValue notifyOfAttributeChangesOnDeath;
         public final ModConfigSpec.BooleanValue notifyOfAttributeChangesOnSleep;
@@ -202,6 +205,17 @@ public class Config {
                     .comment("The lowest difficulty that can be computed and applied to a mob")
                     .defineInRange("difficulty.local_difficulty.min", 0, -minMaxDifficulty, minMaxDifficulty);
 
+            advancementWeightTask = builder
+                    .comment("How much each completed task advancement counts toward ADVANCEMENT_COUNT() and ADVANCEMENT_RATIO() in expressions.",
+                            "Only advancements shown on the advancement screen are counted (recipe unlocks are not). Set to 0 to ignore this type.")
+                    .defineInRange("difficulty.advancements.weight.task", 1.0, 0.0, 1000.0);
+            advancementWeightGoal = builder
+                    .comment("How much each completed goal advancement counts toward ADVANCEMENT_COUNT() and ADVANCEMENT_RATIO() in expressions.")
+                    .defineInRange("difficulty.advancements.weight.goal", 2.0, 0.0, 1000.0);
+            advancementWeightChallenge = builder
+                    .comment("How much each completed challenge advancement counts toward ADVANCEMENT_COUNT() and ADVANCEMENT_RATIO() in expressions.")
+                    .defineInRange("difficulty.advancements.weight.challenge", 5.0, 0.0, 1000.0);
+
             notifyOfAttributeChangesOnDeath = builder
                     .comment("Send a message to players if their attributes change after dying")
                     .define("notifications.attribute_changes.on_death", true);
@@ -241,7 +255,9 @@ public class Config {
                     "difficulty.player_difficulty.expression",
                     "value",
                     "(EvalEx) The expression that returns a player's difficulty value.",
-                    "By default, this simply gets the value stored on the player. It can be changed to incorporate different functions if desired."
+                    "By default, this simply gets the value stored on the player. It can be changed to incorporate different functions if desired.",
+                    "For example, to make advancements count toward difficulty: \"value + 0.5 * ADVANCEMENT_COUNT()\" or \"value + 100 * ADVANCEMENT_RATIO()\"",
+                    "ADVANCEMENT_COUNT() is the weighted number of completed advancements. ADVANCEMENT_RATIO() is the weighted fraction completed (0 to 1). Weights are set under difficulty.advancements."
             );
             difficultyMutatorPerSecond = expressionConfig(
                     builder,

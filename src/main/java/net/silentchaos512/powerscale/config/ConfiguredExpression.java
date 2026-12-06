@@ -47,7 +47,9 @@ public class ConfiguredExpression implements ExpressionExtension<ConfiguredExpre
                         Map.entry("REDUCED_SCALING", new ReducedScalingFunction()),
                         Map.entry("LUNAR_CYCLES", new LunarCycleFunction()),
                         Map.entry("IDLE_MULTIPLIER", new IdleMultiplierFunction()),
-                        Map.entry("ARMOR_VALUE", new ArmorValueFunction())
+                        Map.entry("ARMOR_VALUE", new ArmorValueFunction()),
+                        Map.entry("ADVANCEMENT_COUNT", new AdvancementFunction.Count()),
+                        Map.entry("ADVANCEMENT_RATIO", new AdvancementFunction.Ratio())
                 );
     }
 
