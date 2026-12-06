@@ -4,7 +4,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.network.PacketDistributor;
-import net.silentchaos512.lib.util.MathUtils;
 import net.silentchaos512.powerscale.Config;
 import net.silentchaos512.powerscale.network.payload.RequestMobDataPayload;
 import net.silentchaos512.powerscale.setup.PsAttachmentTypes;
@@ -37,11 +36,8 @@ public class PsJadeMobComponentProvider implements IEntityComponentProvider {
     }
 
     private boolean hasRequiredData(Entity entity) {
-        if (!entity.hasData(PsAttachmentTypes.LEVEL)) {
-            return false;
-        }
-        var difficulty = entity.getData(PsAttachmentTypes.DIFFICULTY);
-        return !MathUtils.doublesEqual(difficulty, 0.0);
+        // A difficulty of zero is valid (common early in the game), so only check that the level has been synced
+        return entity.hasData(PsAttachmentTypes.LEVEL);
     }
 
     @Override

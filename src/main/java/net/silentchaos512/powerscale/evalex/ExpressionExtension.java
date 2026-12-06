@@ -61,7 +61,7 @@ public interface ExpressionExtension<T extends ExpressionExtension<T>> {
                     }
                     return configuredExpression;
                 }
-                return new ExpressionWrapper(new Expression(str));
+                return ExpressionWrapper.of(str);
             }
     );
 

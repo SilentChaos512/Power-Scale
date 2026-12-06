@@ -23,6 +23,7 @@ public class IdleTracker {
         if (Config.COMMON.playerTimeUntilIdle.get() == 0) {
             // Idling disabled in config
             player.setData(PsAttachmentTypes.IDLE, false);
+            return;
         }
 
         var lastPos = player.getData(PsAttachmentTypes.LAST_POS);
