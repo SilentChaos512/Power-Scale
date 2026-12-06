@@ -34,6 +34,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Alchemy Set continuing to brew (and use fuel) after the flask or ingredient is removed
 - Alchemy Set shift-clicking: fuel not moving correctly, and items not moving to or from the hotbar
 - Missing translation for a network error message
+- Difficulty meter not updating right away after `/ps_difficulty add` or `/ps_difficulty reset`
+- Difficulty meter showing values from the previous world or server after switching
+- Difficulty values sent to the client on login before starting attribute values were applied
 
 ## [1.21.1-0.3.1] - 2026-04-07
 ### Added
