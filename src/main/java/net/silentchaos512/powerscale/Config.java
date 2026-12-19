@@ -60,6 +60,8 @@ public class Config {
         public final ModConfigSpec.DoubleValue difficultyPlayerInitial;
         public final ModConfigSpec.DoubleValue difficultyPlayerMax;
         public final ModConfigSpec.DoubleValue difficultyPlayerMin;
+        public final ModConfigSpec.DoubleValue difficultyPlayerExpressionMax;
+        public final ModConfigSpec.DoubleValue difficultyPlayerExpressionMin;
         public final ModConfigSpec.DoubleValue difficultyBossMax;
         public final ModConfigSpec.DoubleValue difficultyBossMin;
         public final ModConfigSpec.DoubleValue difficultyHostileMax;
@@ -171,11 +173,21 @@ public class Config {
                     .comment("The starting difficulty for new players")
                     .defineInRange("difficulty.player_difficulty.initial", 0, -minMaxDifficulty, minMaxDifficulty);
             difficultyPlayerMax = builder
-                    .comment("The highest value that a player's difficulty can reach")
+                    .comment("The highest value that a player's stored difficulty can reach.",
+                            "The stored value is changed by the per second mutator, difficulty mutator items, and commands.",
+                            "To cap the final player difficulty (after the player difficulty expression), use expression_max.")
                     .defineInRange("difficulty.player_difficulty.max", 250, -minMaxDifficulty, minMaxDifficulty);
             difficultyPlayerMin = builder
-                    .comment("The lowest value that a player's difficulty can reach")
+                    .comment("The lowest value that a player's stored difficulty can reach.",
+                            "To limit the final player difficulty (after the player difficulty expression), use expression_min.")
                     .defineInRange("difficulty.player_difficulty.min", 0, -minMaxDifficulty, minMaxDifficulty);
+            difficultyPlayerExpressionMax = builder
+                    .comment("The highest value that the player difficulty expression can return.",
+                            "This is the player difficulty used for mobs and shown by the difficulty meter.")
+                    .defineInRange("difficulty.player_difficulty.expression_max", 250, -minMaxDifficulty, minMaxDifficulty);
+            difficultyPlayerExpressionMin = builder
+                    .comment("The lowest value that the player difficulty expression can return.")
+                    .defineInRange("difficulty.player_difficulty.expression_min", 0, -minMaxDifficulty, minMaxDifficulty);
 
             difficultyBossMax = builder
                     .comment("The highest value that a boss mob's difficulty can reach")

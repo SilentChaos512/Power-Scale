@@ -53,10 +53,11 @@ public class DifficultyUtil {
 
     public static double getModifiedPlayerDifficulty(Player player) {
         var storedDifficultyValue = player.getData(PsAttachmentTypes.DIFFICULTY);
-        return Config.COMMON.playerDifficultyModifier
+        var modifiedDifficultyValue = Config.COMMON.playerDifficultyModifier
                 .withPlayer(player)
                 .with("value", storedDifficultyValue)
                 .evaluateDouble(storedDifficultyValue, player);
+        return MathUtils.clamp(modifiedDifficultyValue, Config.COMMON.difficultyPlayerExpressionMin.get(), Config.COMMON.difficultyPlayerExpressionMax.get());
     }
 
     public static double setDifficultyClamped(Entity entity, double value) {

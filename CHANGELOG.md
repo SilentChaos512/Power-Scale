@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `powerscale:start_crystal_cooldown` loot function, which starts the crystal drop cooldown for the killing player
 - `powerscale:peaceful_heart_drops_config` loot condition
 - `ADVANCEMENT_COUNT()` and `ADVANCEMENT_RATIO()` expression functions, for making difficulty depend on advancements unlocked. They can be used in any expression that has a player, such as `difficulty.player_difficulty.expression` (e.g. `value + 0.5 * ADVANCEMENT_COUNT()`). Only advancements shown on the advancement screen are counted, weighted by type with the new `difficulty.advancements.weight.*` configs (task 1, goal 2, challenge 5 by default). Default difficulty is unchanged.
+- `difficulty.player_difficulty.expression_max` and `expression_min` configs, which cap the result of the player difficulty expression (default 250 and 0). This is the player difficulty used for mobs and shown by the difficulty meter.
 ### Changed
 - Arrow damage bonuses are now added as a flat amount when the arrow hits, instead of changing the arrow's base damage. The old method scaled inconsistently with arrow speed, so bonuses are now smaller than before at full draw. You may want to adjust the arrow power tonic amount and arrow damage scaling expressions.
 - The crystal drop cooldown is now only started by random crystal drops. Guaranteed drops from blights and bosses no longer trigger it. Data packs that override the `powerscale:bonus_drops/hostile` loot table must add the `powerscale:start_crystal_cooldown` function to their random crystal pool.
@@ -17,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Mob levels are always at least 1, even if the minimum difficulty config is negative
 - Mobs that get a level late (missed by the spawn events) now respect the difficulty quick toggle and fire `SetMobDifficultyEvent`
 - `/ps_attributes <target> <attribute> set` now reports the value that was applied
+- `difficulty.player_difficulty.max` and `min` now only describe the stored player difficulty. The difficulty meter's player mode now uses `expression_max` for its percentage.
 ### Fixed
 - Incorrect mob positions used when calculating difficulty [#16]
 - Players becoming idle while standing still when idling is disabled (`time_until_idle = 0`)
@@ -37,6 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Difficulty meter not updating right away after `/ps_difficulty add` or `/ps_difficulty reset`
 - Difficulty meter showing values from the previous world or server after switching
 - Difficulty values sent to the client on login before starting attribute values were applied
+- Stored player difficulty gained over time going past `difficulty.player_difficulty.max` (and below `min`)
+- The player difficulty expression result not being capped at all
 
 ## [1.21.1-0.3.1] - 2026-04-07
 ### Added

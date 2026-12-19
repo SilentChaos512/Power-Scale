@@ -20,7 +20,8 @@ public class PlayerDataHelper {
             var newDifficultyValue = Config.COMMON.difficultyMutatorPerSecond
                     .withPlayer(player)
                     .evaluateDouble(difficultyValue, player);
-            player.setData(PsAttachmentTypes.DIFFICULTY, newDifficultyValue);
+            // Keep the stored value within the player min/max configs
+            DifficultyUtil.setDifficultyClamped(player, newDifficultyValue);
         }
     }
 }

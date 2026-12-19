@@ -37,7 +37,7 @@ public class DifficultyMeterItem extends Item {
     public static float getDifficultyScaleForModel(Mode mode) {
         double difficulty, maxDifficulty;
         if (mode == Mode.PLAYER) {
-            maxDifficulty = Config.COMMON.difficultyPlayerMax.get();
+            maxDifficulty = Config.COMMON.difficultyPlayerExpressionMax.get();
             difficulty = MathUtils.clamp(ClientData.get().playerDifficulty(), 0.0, maxDifficulty);
         } else {
             maxDifficulty = Config.COMMON.difficultyLocalMax.get();
@@ -50,7 +50,7 @@ public class DifficultyMeterItem extends Item {
         var mode = stack.getOrDefault(PsDataComponents.DIFFICULTY_METER_MODE, Mode.LOCAL);
         double difficulty, maxDifficulty;
         if (mode == Mode.PLAYER) {
-            maxDifficulty = Config.COMMON.difficultyPlayerMax.get();
+            maxDifficulty = Config.COMMON.difficultyPlayerExpressionMax.get();
             difficulty = MathUtils.clamp(DifficultyUtil.getModifiedPlayerDifficulty(player), 0.0, maxDifficulty);
         } else {
             maxDifficulty = Config.COMMON.difficultyLocalMax.get();
