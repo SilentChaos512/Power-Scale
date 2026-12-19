@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModItemTagsProvider extends LibItemTagsProvider {
     public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, PowerScale.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

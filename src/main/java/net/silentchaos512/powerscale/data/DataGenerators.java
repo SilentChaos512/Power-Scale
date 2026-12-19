@@ -6,7 +6,6 @@ import net.neoforged.neoforge.common.data.GlobalLootModifierProvider;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
-import net.silentchaos512.powerscale.PowerScale;
 import net.silentchaos512.powerscale.data.client.ModModelProvider;
 import net.silentchaos512.powerscale.data.crafting.ModRecipesProvider;
 import net.silentchaos512.powerscale.data.loot.ModLootTables;
@@ -24,20 +23,15 @@ public final class DataGenerators {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
-        var generator = event.getGenerator();
-        var packOutput = generator.getPackOutput();
-        var lookupProvider = event.getWorldLookupProvider();
+        event.addProvider(ModBlockTagsProvider::new);
+        event.addProvider(ModItemTagsProvider::new);
+        event.addProvider(ModEntityTypeTagsProvider::new);
 
-        var blockTagsProvider = new ModBlockTagsProvider(packOutput, lookupProvider);
-        generator.addProvider(true, blockTagsProvider);
-        generator.addProvider(true, new ModItemTagsProvider(packOutput, lookupProvider));
-        generator.addProvider(true, new ModEntityTypeTagsProvider(packOutput, lookupProvider));
+        event.addProvider((output, registries) -> new ScalingAttributesProvider(output));
 
-        generator.addProvider(true, new ScalingAttributesProvider(packOutput));
+        event.addProvider((output, registries) -> new ModModelProvider(output));
 
-        generator.addProvider(true, new ModModelProvider(packOutput));
-
-        generator.addProvider(true, new GlobalLootModifierProvider(packOutput, lookupProvider, PowerScale.MOD_ID) {
+        event.addProvider((output, registries) -> new GlobalLootModifierProvider(output, registries) {
             @Override
             protected void start() {
                 add("bonus_drops", new BonusDropsLootModifier(Optional.empty(), IGlobalLootModifier.DEFAULT_PRIORITY));

@@ -28,7 +28,7 @@ public class AlchemySetMenu extends AbstractContainerMenu {
         checkContainerDataCount(this.dataAccess, 2);
 
         addSlot(new BrewSlot(this.inventory, AlchemySetBlockEntity.FLASK_SLOT, 79, 58));
-        addSlot(new Slot(this.inventory, AlchemySetBlockEntity.INGREDIENT_SLOT, 79, 17));
+        addSlot(new Slot(this.inventory, AlchemySetBlockEntity.INGREDIENT_SLOT, 79, 17, Slot.Section.INPUT));
         addSlot(new FuelSlot(this.inventory, AlchemySetBlockEntity.FUEL_SLOT, 17, 17));
 
         this.addDataSlots(this.dataAccess);
@@ -111,7 +111,7 @@ public class AlchemySetMenu extends AbstractContainerMenu {
 
     static class FuelSlot extends Slot {
         public FuelSlot(Container pContainer, int pSlot, int pX, int pY) {
-            super(pContainer, pSlot, pX, pY);
+            super(pContainer, pSlot, pX, pY, Slot.Section.FUEL);
         }
 
         @Override
@@ -122,7 +122,7 @@ public class AlchemySetMenu extends AbstractContainerMenu {
 
     static class BrewSlot extends Slot {
         public BrewSlot(Container pContainer, int pSlot, int pX, int pY) {
-            super(pContainer, pSlot, pX, pY);
+            super(pContainer, pSlot, pX, pY, Slot.Section.RESULT);
         }
 
         @Override

@@ -2,6 +2,7 @@ package net.silentchaos512.powerscale.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -22,7 +23,7 @@ public final class PlayerDataCommand extends CommandBase {
                                 Commands.literal("info")
                                         .then(
                                                 Commands.argument("players", EntityArgument.players())
-                                                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                                                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                                                         .executes(
                                                                 ctx -> runInfo(ctx, EntityArgument.getPlayers(ctx, "players"))
                                                         )

@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
     public ModEntityTypeTagsProvider(PackOutput pOutput, CompletableFuture<HolderLookup.Provider> pProvider) {
-        super(pOutput, pProvider, PowerScale.MOD_ID);
+        super(pOutput, pProvider);
     }
 
     @Override

@@ -3,18 +3,15 @@ package net.silentchaos512.powerscale;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
-import net.silentchaos512.powerscale.client.renderer.properties.DifficultyRatioItemModelProperty;
+import net.silentchaos512.powerscale.client.PsClientRegistries;
 import net.silentchaos512.powerscale.setup.PsRegistries;
 import net.silentchaos512.powerscale.setup.Registration;
 import org.apache.logging.log4j.LogManager;
@@ -38,20 +35,12 @@ public class PowerScale {
         modContainer.registerConfig(ModConfig.Type.SYNCED, Config.SERVER_SPEC, MOD_ID + "-server.toml");
 
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
-            new PowerScale.Client(modContainer);
+            new PowerScale.Client(modEventBus, modContainer);
         }
     }
 
     private void onAddReloadListener(AddServerReloadListenersEvent event) {
         event.addListener(getId("scaling_attribute"), PsRegistries.SCALING_ATTRIBUTE);
-    }
-
-    @EventBusSubscriber(value = Dist.CLIENT)
-    public static class ClientModEvents {
-        @SubscribeEvent
-        public static void onRegisterRangeSelectItemModelProperties(RegisterRangeSelectItemModelPropertyEvent event) {
-            event.register(PowerScale.getId("difficulty_ratio"), DifficultyRatioItemModelProperty.CODEC);
-        }
     }
 
     public static Identifier getId(String path) {
@@ -63,7 +52,8 @@ public class PowerScale {
     }
 
     static final class Client {
-        public Client(ModContainer modContainer) {
+        public Client(IEventBus modEventBus, ModContainer modContainer) {
+            PsClientRegistries.register(modEventBus);
             modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         }
     }

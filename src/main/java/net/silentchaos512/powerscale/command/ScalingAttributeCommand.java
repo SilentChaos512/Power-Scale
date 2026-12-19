@@ -2,11 +2,14 @@ package net.silentchaos512.powerscale.command;
 
 import com.google.common.collect.ImmutableMap;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
+import net.minecraft.commands.arguments.DoubleArgument;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.network.chat.Component;
@@ -24,21 +27,22 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ScalingAttributeCommand extends CommandBase {
+    // Scaling attributes are only loaded on the server, so the suggestions are made there.
+    private static final SuggestionProvider<CommandSourceStack> ATTRIBUTE_SUGGESTIONS = SuggestionProviders.serverOnly((server, ctx, builder) ->
+            SuggestionContext.suggestResource(PsRegistries.SCALING_ATTRIBUTE.keySet(), builder));
+
     private ScalingAttributeCommand() {
     }
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context) {
         dispatcher.register(
                 Commands.literal("ps_attributes")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(
                                 Commands.argument("target", EntityArgument.entity())
                                         .then(
                                                 Commands.argument("attribute", IdentifierArgument.id())
-                                                        .suggests(
-                                                                (ctx, builder) ->
-                                                                        SharedSuggestionProvider.suggestResource(PsRegistries.SCALING_ATTRIBUTE.keySet(), builder)
-                                                        )
+                                                        .suggests(ATTRIBUTE_SUGGESTIONS)
                                                         .then(
                                                                 Commands.literal("get")
                                                                         .executes(
@@ -52,13 +56,13 @@ public class ScalingAttributeCommand extends CommandBase {
                                                         .then(
                                                                 Commands.literal("set")
                                                                         .then(
-                                                                                Commands.argument("amount", DoubleArgumentType.doubleArg())
+                                                                                Commands.argument("amount", DoubleArgument.doubleArg())
                                                                                         .executes(
                                                                                                 ctx -> setAttributeBoost(
                                                                                                         ctx.getSource(),
                                                                                                         EntityArgument.getEntity(ctx, "target"),
                                                                                                         IdentifierArgument.getId(ctx, "attribute"),
-                                                                                                        DoubleArgumentType.getDouble(ctx, "amount")
+                                                                                                        DoubleArgument.getDouble(ctx, "amount")
                                                                                                 )
                                                                                         )
                                                                         )

@@ -6,7 +6,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.world.level.storage.loot.IntRangePredicate;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import org.jspecify.annotations.Nullable;
 import net.silentchaos512.powerscale.setup.PsAttachmentTypes;
 
 import java.util.Optional;
@@ -23,6 +25,15 @@ public record MobProperties(
                     Codec.BOOL.optionalFieldOf("is_blight").forGetter(p -> p.isBlight)
             ).apply(instance, MobProperties::new)
     );
+
+    @Override
+    public void validate(ValidationContext context) {
+    }
+
+    @Override
+    public @Nullable Boolean constantValue(ConstantConditionEvaluationContext context) {
+        return null; // Not constant: checked when the loot is rolled
+    }
 
     @Override
     public MapCodec<? extends LootItemCondition> codec() {

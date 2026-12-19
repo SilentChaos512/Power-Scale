@@ -1,11 +1,10 @@
 package net.silentchaos512.powerscale.block;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.silentchaos512.powerscale.PowerScale;
 
@@ -27,26 +26,28 @@ public class AlchemySetScreen extends AbstractContainerScreen<AlchemySetMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+
         int i = (this.width - this.imageWidth) / 2;
         int j = (this.height - this.imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, MAIN_TEXTURE, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, MAIN_TEXTURE, i, j, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
         int fuel = this.menu.getFuel();
-        int fuelLength = Mth.clamp((18 * fuel + 10 - 1) / 10, 0, 18);
+        int fuelLength = Math.clamp((18 * fuel + 10 - 1) / 10, 0, 18);
         if (fuelLength > 0) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FUEL_LENGTH_SPRITE, 18, 4, 0, 0, i + 60, j + 44, fuelLength, 4);
+            graphics.blitSprite(GuiPipeline.TEXTURED, FUEL_LENGTH_SPRITE, 18, 4, 0, 0, i + 60, j + 44, fuelLength, 4);
         }
 
         int brewingTicks = this.menu.getBrewingTicks();
         if (brewingTicks > 0) {
             int j1 = (int) (28.0F * (1.0F - (float) brewingTicks / 400.0F));
             if (j1 > 0) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BREW_PROGRESS_SPRITE, 9, 28, 0, 0, i + 97, j + 16, 9, j1);
+                graphics.blitSprite(GuiPipeline.TEXTURED, BREW_PROGRESS_SPRITE, 9, 28, 0, 0, i + 97, j + 16, 9, j1);
             }
 
             j1 = BUBBLE_LENGTHS[brewingTicks / 2 % 7];
             if (j1 > 0) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BUBBLES_SPRITE, 12, 29, 0, 29 - j1, i + 63, j + 14 + 29 - j1, 12, j1);
+                graphics.blitSprite(GuiPipeline.TEXTURED, BUBBLES_SPRITE, 12, 29, 0, 29 - j1, i + 63, j + 14 + 29 - j1, 12, j1);
             }
         }
     }

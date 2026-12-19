@@ -1,8 +1,9 @@
 package net.silentchaos512.powerscale.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
+import net.minecraft.commands.arguments.DoubleArgument;
 import com.mojang.brigadier.context.CommandContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -23,7 +24,7 @@ public class DifficultyCommand extends CommandBase {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
                 Commands.literal("ps_difficulty")
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(
                                 Commands.literal("get")
                                         .then(
@@ -47,11 +48,11 @@ public class DifficultyCommand extends CommandBase {
                                         .then(
                                                 Commands.argument("entities", EntityArgument.entities())
                                                         .then(
-                                                                Commands.argument("value", DoubleArgumentType.doubleArg())
+                                                                Commands.argument("value", DoubleArgument.doubleArg())
                                                                         .executes(
                                                                                 ctx -> {
                                                                                     Collection<? extends Entity> entities = EntityArgument.getEntities(ctx, "entities");
-                                                                                    var value = DoubleArgumentType.getDouble(ctx, "value");
+                                                                                    var value = DoubleArgument.getDouble(ctx, "value");
                                                                                     return setDifficulty(ctx, entities, value);
                                                                                 }
                                                                         )
@@ -63,11 +64,11 @@ public class DifficultyCommand extends CommandBase {
                                         .then(
                                                 Commands.argument("entities", EntityArgument.entities())
                                                         .then(
-                                                                Commands.argument("value", DoubleArgumentType.doubleArg())
+                                                                Commands.argument("value", DoubleArgument.doubleArg())
                                                                         .executes(
                                                                                 ctx -> {
                                                                                     Collection<? extends Entity> entities = EntityArgument.getEntities(ctx, "entities");
-                                                                                    var value = DoubleArgumentType.getDouble(ctx, "value");
+                                                                                    var value = DoubleArgument.getDouble(ctx, "value");
                                                                                     return addDifficulty(ctx, entities, value);
                                                                                 }
                                                                         )
